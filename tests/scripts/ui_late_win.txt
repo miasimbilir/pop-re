@@ -1,0 +1,18 @@
+# The hour runs out on level 13 or 14 and the player still wins: 0:00 in the high scores (1.0 to 1.3 of their own accord: -1:59).
+# set ui=1 language=en
+# duration 112000
+5600 press enter
+6000 press enter
+6400 press enter
+12000 poke NEXT_LEVEL=000e
+16000 down right
+17800 up right
+19200 down left
+36000 up left
+40000 poke REM_MIN=0000
+40000 poke REM_TICK=02CF
+86000 type Late
+86700 press enter
+90000 press enter
+94000 press enter
+98000 press space

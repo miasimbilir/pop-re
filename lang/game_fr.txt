@@ -1,0 +1,90 @@
+# French texts for the game's own messages, story pages and titles. UTF-8. "key = text", | = line break, {1} {2} {3} = the values
+# of the original message in their original order. "#@ <width>x<lines>" = the box of the next key in pixels and lines,
+# status = the message line at the bottom: one line, capitals only, because nothing below the base line is on the screen (no Ç there).
+# The game's own texts are not in this file: src/hooks/text.c finds them in the player's copy of the program.
+# Our own translation, not the text of any published French version. The player is addressed with "tu". The vizier is le grand vizir Jaffar.
+
+# ---- message line
+#@ 180x1 status
+level = NIVEAU {1}
+#@ 180x1 status
+minutes_left = IL RESTE {1} MINUTES
+#@ 180x1 status
+seconds_left = IL RESTE {1} SECONDES
+#@ 180x1 status
+one_second_left = IL RESTE 1 SECONDE
+#@ 180x1 status
+time_expired = LE TEMPS EST ÉCOULÉ !
+#@ 180x1 status
+press_button = APPUIE SUR UNE TOUCHE
+#@ 180x1 status
+paused = JEU EN PAUSE
+#@ 180x1 status
+sound_on = SON ACTIVÉ
+#@ 180x1 status
+sound_off = SON COUPÉ
+#@ 180x1 status
+joystick_mode = MODE JOYSTICK
+#@ 180x1 status
+joystick_not_found = JOYSTICK INTROUVABLE
+#@ 180x1 status
+joystick_unavailable = JOYSTICK INDISPONIBLE
+#@ 180x1 status
+keyboard_mode = MODE CLAVIER
+#@ 180x1 status
+game_saved = PARTIE SAUVEGARDÉE
+#@ 180x1 status
+game_not_saved = LA SAUVEGARDE A ÉCHOUÉ
+# only the copy protection level, which version 1.0 never shows
+#@ 180x1 status
+potion_status = PAGE {3} LIGNE {2} MOT {1}
+
+# ---- whole screen, centred
+#@ 320x1
+loading = Chargement. . .
+
+# ---- message box
+#@ 204x6
+potion_dialog = Bois la potion marquée de|la première lettre du mot {1},|ligne {2}, page {3} du manuel.||Appuie sur une touche|pour continuer.
+# any other message, {1} = the message itself
+any_message = {1}||Appuie sur une touche|pour continuer.
+#@ 204x6
+system_error = Erreur système.||Appuie sur une touche|pour revenir au DOS.
+#@ 204x6
+drive_protected = La disquette du lecteur {1}:|est protégée en écriture.|Retire la protection.||Appuie sur une touche|pour réessayer.
+#@ 204x6
+drive_not_ready = Le lecteur {1}: n'est pas prêt.|Vérifie qu'il est bien fermé|et qu'il contient une disquette.||Appuie sur une touche|pour réessayer.
+#@ 204x6
+drive_unreadable = La disquette du lecteur {1}:|est illisible ou mal formatée.||Insère une autre disquette,|puis appuie sur une touche.
+# {1} = disk_name, a line of its own
+#@ 204x5
+insert_disk = Insère la|{1}|dans le lecteur {2}:|et appuie sur <ENTRÉE>.
+# {1} = blank and number of the disk, or nothing; only used inside insert_disk, therefore a small letter
+disk_name = disquette{1} de Prince of Persia
+#@ 204x6
+no_memory = Mémoire insuffisante.||Appuie sur une touche|pour revenir au DOS.
+# 1.4 at the start, when its sound driver finds no card; they stand in any_message
+#@ 204x3
+no_digital_sound = La carte son numérique n'a|pas pu être initialisée.|Pas de sons numériques.
+#@ 204x3
+no_midi_sound = La carte son MIDI n'a pas pu|être initialisée.|Il n'y aura pas de musique.
+
+# ---- pages of the title sequence and the ending. They are set with letters cut from the player's own pictures (src/hooks/text_story.c).
+# The first letter becomes the large initial (possible: I S Z m t). The text is filled automatically; | forces a new line. A letter that does not
+# exist, a page that does not fit and all other mistakes are reported by  py -3 tools/make_lang.py check original/v10/game/PRINCE.EXE
+# 7 lines
+story_absence = Sitôt le sultan parti, le grand vizir Jaffar a courbé le pays sous un joug de fer. Le trône serait à lui sans un dernier obstacle : la fille du sultan, belle comme la pleine lune…
+# 7 lines
+story_marry = mariage ou mort : Jaffar laisse une heure à la princesse. Seul le vaillant jeune homme qu'elle aime peut la sauver. Elle ignore qu'il languit déjà au fond d'un cachot…
+# 8 lines, the ending
+story_ending = terrassé, le tyran Jaffar n'est plus, et son règne tombe en poussière. Dans toute la Perse, le peuple acclame sa princesse… et le vaillant jeune homme qui l'a délivrée des ténèbres. Il n'est plus un étranger : dès ce jour et à jamais, on le nommera… PRINCE DE PERSE.
+# left column of the credits, the names stay; at most 122 pixels
+credit_program = Programmation
+credit_graphics = Graphismes
+credit_sound = Conception sonore
+credit_music = Musique
+credit_producer = Production
+credit_director = Réalisation
+# under the publisher's logo, and the author's line (2 lines)
+title_presents = présente
+title_game = un jeu de|Jordan Mechner

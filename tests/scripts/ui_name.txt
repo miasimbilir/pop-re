@@ -1,0 +1,47 @@
+# The ending and the name for the high scores with nothing but a gamepad; then a second win with a typed name (accents, Backspace, Esc,
+# Ctrl+Q), and Esc and Ctrl+Q at the moments when the game of 1990 loses or obeys them.
+# set ui=1 language=tr
+# duration 222000
+500 down pad:attach
+5600 press pad:a
+6000 press pad:a
+6400 press pad:dpdown
+6700 press pad:a
+12000 poke NEXT_LEVEL=000e
+16000 down pad:dpright
+17800 up pad:dpright
+19200 down pad:dpleft
+36000 up pad:dpleft
+86000 press pad:a
+86300 press pad:dpup
+86600 press pad:a
+86900 down pad:dpdown
+88200 up pad:dpdown
+88600 press pad:b
+88900 press pad:stickup
+89200 press pad:start
+93000 press pad:a
+# One Life with the keyboard; the level is entered in the middle of these keys
+100000 press space
+100600 press enter
+101000 press down
+101300 press down
+101600 press enter
+102600 press enter
+108000 poke NEXT_LEVEL=0002
+119900 press esc
+120400 press esc
+121500 press ctrl+q
+123000 press esc
+126000 poke NEXT_LEVEL=000e
+130000 down right
+131800 up right
+133200 down left
+150000 up left
+200000 type Çağrı
+200400 press backspace
+200700 press esc
+201000 press ctrl+q
+201300 type Ayşe
+201700 press enter
+206000 press enter

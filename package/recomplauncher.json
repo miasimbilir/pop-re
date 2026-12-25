@@ -1,0 +1,252 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "PoP RE",
+  "repo": "miasimbilir/pop-re",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Prince of Persia for DOS (1.0, 1.1, 1.3 or 1.4): its zip file, its PRINCE.EXE or its folder.",
+      "help": "All four DOS releases work. A zip does not have to be extracted, and SETUP does not have to be run.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "zip",
+            "exe"
+          ]
+        },
+        {
+          "type": "folder"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "pop-re.exe",
+      "PoP RE.app",
+      "pop-re"
+    ]
+  },
+  "prepare": {
+    "program": [
+      "pop-re.exe",
+      "PoP RE.app",
+      "pop-re"
+    ],
+    "args": [
+      "--prepare",
+      "--game={input:game}"
+    ],
+    "label": "Prince of Persia's files, copied from your copy",
+    "done": [
+      "{data}/game/PRINCE.EXE"
+    ],
+    "keeps_copy": true
+  },
+  "system": {
+    "windows": {
+      "version": "10"
+    }
+  },
+  "saves": [
+    "{data}/saves/PRINCE.SAV",
+    "{data}/saves/PRINCE.HOF",
+    "{data}/saves/run.ini",
+    "{data}/saves/records.ini",
+    "{data}/saves/settings.ini"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/game"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}"
+      }
+    ],
+    "saves": [
+      {
+        "path": "{data}/saves"
+      }
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/saves/settings.ini"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "display",
+      "label": "Display",
+      "group": "Video",
+      "defaults": {
+        "fullscreen": "1"
+      },
+      "choices": [
+        {
+          "label": "Full screen",
+          "set": {
+            "fullscreen": "1"
+          }
+        },
+        {
+          "label": "Window",
+          "set": {
+            "fullscreen": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "label": "Picture",
+      "group": "Video",
+      "defaults": {
+        "filter": "sharp"
+      },
+      "help": "Sharp: clean pixels. Smooth: softer pixel edges. CRT: the look of an old monitor.",
+      "choices": [
+        {
+          "label": "Sharp",
+          "set": {
+            "filter": "sharp"
+          }
+        },
+        {
+          "label": "Smooth",
+          "set": {
+            "filter": "smooth"
+          }
+        },
+        {
+          "label": "CRT",
+          "set": {
+            "filter": "crt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hourglass",
+      "label": "Hourglass",
+      "group": "Game",
+      "defaults": {
+        "hourglass": "auto"
+      },
+      "help": "An hourglass beside the picture shows how much of your hour is left. Auto: in every mode but Classic.",
+      "choices": [
+        {
+          "label": "Auto",
+          "set": {
+            "hourglass": "auto"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "hourglass": "1"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "hourglass": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "group": "Game",
+      "defaults": {
+        "language": "auto"
+      },
+      "help": "System language uses the language of your computer if the game has it, otherwise English.",
+      "choices": [
+        {
+          "label": "System language",
+          "set": {
+            "language": "auto"
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "language": "en"
+          }
+        },
+        {
+          "label": "Türkçe",
+          "set": {
+            "language": "tr"
+          }
+        },
+        {
+          "label": "Español",
+          "set": {
+            "language": "es"
+          }
+        },
+        {
+          "label": "Français",
+          "set": {
+            "language": "fr"
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "language": "it"
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "language": "de"
+          }
+        },
+        {
+          "label": "Português (Brasil)",
+          "set": {
+            "language": "pt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rumble",
+      "label": "Rumble",
+      "group": "Controls",
+      "defaults": {
+        "rumble": "1"
+      },
+      "help": "Needs a gamepad that can rumble.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "rumble": "1"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "rumble": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

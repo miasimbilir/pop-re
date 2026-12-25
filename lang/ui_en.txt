@@ -1,0 +1,147 @@
+# Menus, English. UTF-8, "key = text", "|" = new line, {1} {2} = values. Read by tools/make_lang.py.
+
+# --- general
+back = Back
+on = On
+off = Off
+level = Level {1}
+# at the foot of a page, beside the picture of a key or button
+hint_select = Select
+hint_back = Back
+hint_change = Change
+# on the report cards: go on, the run is over
+hint_next = Continue
+
+# --- main menu
+new_game = New Game
+continue = Continue
+options = Options
+controls = Controls
+scores = High Scores
+quit = Quit
+saved_game = Level {1} - {2} minutes left
+saved_game_last = Level {1} - the last minute
+
+# --- new game
+title_modes = NEW GAME
+modern = Modern
+modern_info = You can save.
+classic = Classic
+classic_info = No saving.
+hourglass = Hourglass
+hourglass_info = No saving, no breaks.
+one_life = One Life
+one_life_info = No saving, no breaks, one death ends it.
+title_hourglass = HOURGLASS
+hourglass_warning = Time runs even in the menu.|Are you ready?
+title_one_life = ONE LIFE
+one_life_warning = Time runs even in the menu.|The first death ends the game.|Are you ready?
+ready = I Am Ready
+not_ready = Not Yet
+
+# --- pause
+title_pause = PAUSED
+title_running = THE SAND IS RUNNING
+resume = Resume
+go_on = Continue
+save = Save Game
+restart = Restart Level
+main_menu = Main Menu
+save_info = Replaces your last save.
+save_not_here = Saving begins on level 3.
+save_not_now = Not at this moment.
+saved = The game is saved.
+save_failed = Could not save the game.
+restart_info = The time used stays used.
+
+# --- leaving a run
+title_leave = LEAVE THE GAME?
+lost = This run will be lost.
+saved_stays = Your saved game stays:|level {1}, {2} minutes left.
+saved_stays_last = Your saved game stays:|level {1}, the last minute.
+stay = No
+leave = Yes
+exit = Exit Game
+
+# --- options
+title_options = OPTIONS
+language = Language
+language_auto = System
+full_screen = Full Screen
+picture = Picture
+picture_sharp = Sharp
+picture_smooth = Smooth
+picture_crt = CRT
+volume = Volume
+sand = Hourglass
+sand_auto = Auto
+sand_info = Auto: shown in every mode but Classic.
+rumble = Rumble
+rumble_info = Needs a gamepad that can rumble.
+
+# --- controls
+title_controls = CONTROLS
+keyboard = Keyboard
+gamepad = Gamepad
+do_run = Run, turn around
+do_jump = Jump, climb up
+do_crouch = Crouch, climb down
+do_careful = Careful step, hold on
+do_take = Drink, take sword
+do_strike = Strike
+do_parry = Parry
+do_sheathe = Put sword away
+do_time = Time left
+do_restart = Restart level
+do_save = Save game
+do_menu = Menu
+key_shift = Shift
+key_restart = Ctrl + A
+key_save = Ctrl + G
+key_menu = Esc
+key_enter = Enter
+pad_in_menu = in the menu
+
+# --- high scores
+title_scores = HIGH SCORES
+time_left = time left
+no_scores = Nobody has saved the Princess yet.
+title_best = BEST TIMES
+time_used = time used
+
+# --- after the ending
+title_card = THE PRINCESS IS SAVED
+card_mode = Mode
+card_time = Time
+card_deaths = Deaths
+card_best = Best time
+card_record = New best time!
+
+# --- One Life is over
+title_lost = THE PRINCESS STILL WAITS
+card_reached = You reached
+
+# --- the name for the high scores, chosen with a gamepad: what up/down and three buttons do (one line: the four words together up to 200 pixels)
+name_letter = letter
+name_next = next
+name_back = delete
+name_done = done
+# this name is entered when the player presses "done" without one; plain letters only
+name_none = PRINCE
+
+# --- message boxes of the system; {1} {2} = file names and folders
+box_no_game = {1} was not found.||Copy the files of your own Prince of Persia (DOS) into this folder:|{2}|Then start the program again.
+box_files = Files of the game are missing or damaged:|{1}||Copy all files of your own Prince of Persia (DOS) into this folder:|{2}|Then start the program again.
+box_version = This is not one of the known releases of Prince of Persia (1.0, 1.1, 1.3 and 1.4 for DOS).||The game will run on the built-in interpreter. That is slower and has not been tested with this version.
+box_read_only = The program cannot write to this folder:|{1}||You can play, but saved games, high scores and options will be lost.
+box_fatal = {1}||The log file is in this folder:|{2}
+
+# --- first start: the player chooses their own copy (boxes and buttons of the system); {1} = file names or a folder
+setup_ask = PoP RE needs your own copy of Prince of Persia for DOS, version 1.0, 1.1, 1.3 or 1.4.||Choose its zip file, its PRINCE.EXE or its folder. The files are copied once; your copy stays as it is.
+setup_file = Choose File
+setup_folder = Choose Folder
+setup_cancel = Cancel
+setup_no_game = Prince of Persia was not found there.||The zip file or the folder must contain PRINCE.EXE.
+setup_version = This is another version of the game.||PoP RE works with versions 1.0, 1.1, 1.3 and 1.4 for DOS.
+setup_files = This copy is not complete. Missing or damaged:|{1}
+setup_write = The files could not be copied to this folder:|{1}

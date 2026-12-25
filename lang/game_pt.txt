@@ -1,0 +1,89 @@
+# Brazilian Portuguese texts for the game's own messages, story pages and titles. UTF-8. "key = text", | = line break, {1} {2} {3} = the values
+# of the original message in their original order. "#@ <width>x<lines>" = the box of the next key in pixels and lines,
+# status = the message line at the bottom: one line, capitals only, because nothing below the base line is on the screen.
+# The game's own texts are not in this file: src/hooks/text.c finds them in the player's copy of the program.
+# The player is addressed with "você". The vizier is the Grão-Vizir Jaffar.
+
+# ---- message line
+#@ 180x1 status
+level = FASE {1}
+#@ 180x1 status
+minutes_left = RESTAM {1} MINUTOS
+#@ 180x1 status
+seconds_left = RESTAM {1} SEGUNDOS
+#@ 180x1 status
+one_second_left = RESTA 1 SEGUNDO
+#@ 180x1 status
+time_expired = SEU TEMPO ACABOU!
+#@ 180x1 status
+press_button = APERTE UM BOTÃO
+#@ 180x1 status
+paused = JOGO PAUSADO
+#@ 180x1 status
+sound_on = SOM LIGADO
+#@ 180x1 status
+sound_off = SOM DESLIGADO
+#@ 180x1 status
+joystick_mode = MODO JOYSTICK
+#@ 180x1 status
+joystick_not_found = JOYSTICK NÃO ENCONTRADO
+#@ 180x1 status
+joystick_unavailable = JOYSTICK INDISPONÍVEL
+#@ 180x1 status
+keyboard_mode = MODO TECLADO
+#@ 180x1 status
+game_saved = JOGO SALVO
+#@ 180x1 status
+game_not_saved = ERRO AO SALVAR
+# only the copy protection level, which version 1.0 never shows
+#@ 180x1 status
+potion_status = PÁG. {3} LINHA {2} PALAVRA {1}
+
+# ---- whole screen, centred
+#@ 320x1
+loading = Carregando. . . .
+
+# ---- message box
+#@ 204x6
+potion_dialog = Beba a poção marcada com a|letra inicial da palavra {1},|linha {2}, página {3} do manual.||Aperte uma tecla para continuar.
+# any other message, {1} = the message itself
+any_message = {1}||Aperte uma tecla para continuar.
+#@ 204x6
+system_error = Erro do sistema.||Aperte uma tecla para|voltar ao DOS.
+#@ 204x6
+drive_protected = A unidade {1}: está protegida|contra gravação.|Remova a proteção, por favor.||Aperte uma tecla para|tentar de novo.
+#@ 204x6
+drive_not_ready = A unidade {1}: não está pronta.|Há um disquete inserido|e a porta está fechada?||Aperte uma tecla para|tentar de novo.
+#@ 204x6
+drive_unreadable = O disquete na unidade {1}:|está ilegível ou não foi|formatado corretamente.||Coloque outro disquete e|aperte uma tecla para continuar.
+#@ 204x5
+insert_disk = Coloque o disquete|{1}|na unidade {2}:|e aperte <ENTER>.
+# {1} = blank and number of the disk
+disk_name = Prince of Persia, disco{1}
+#@ 204x6
+no_memory = Memória insuficiente.||Aperte uma tecla para|voltar ao DOS.
+# 1.4 at the start, when its sound driver finds no card; they stand in any_message
+#@ 204x3
+no_digital_sound = A placa de som digital não foi|iniciada.|Não haverá sons digitais.
+#@ 204x3
+no_midi_sound = A placa de som MIDI não foi|iniciada.|Não haverá música.
+
+# ---- pages of the title sequence and the ending. They are set with letters cut from the player's own pictures (src/hooks/text_story.c).
+# The first letter becomes the large initial (possible: I S Z m t). The text is filled automatically; | forces a new line. A letter that does not
+# exist, a page that does not fit and all other mistakes are reported by  py -3 tools/make_lang.py check original/v10/game/PRINCE.EXE
+# 7 lines
+story_absence = Sem o Sultão no palácio, o Grão-Vizir Jaffar impõe sua tirania com mão de ferro. Só um obstáculo ainda se ergue entre ele e o|trono: a jovem e bela|filha do Sultão…
+# 7 lines
+story_marry = matrimônio com Jaffar… ou a morte em uma hora. A Princesa confia no bravo jovem a quem ama. Mal sabe ela que ele já é prisioneiro nas masmorras de Jaffar…
+# 8 lines, the ending
+story_ending = tombou o tirano Jaffar, e seu poder se desfez em pó. Por todo o reino, o povo da Pérsia aclama sua Princesa… e o bravo jovem que a salvou das trevas. Já não é um estranho: deste dia em diante, todos o conhecerão como… PRÍNCIPE DA PÉRSIA.
+# left column of the credits, the names stay; at most 122 pixels
+credit_program = Programação
+credit_graphics = Gráficos
+credit_sound = Design de som
+credit_music = Música
+credit_producer = Produção
+credit_director = Direção
+# under the publisher's logo, and the author's line (2 lines)
+title_presents = apresenta
+title_game = um jogo de|Jordan Mechner

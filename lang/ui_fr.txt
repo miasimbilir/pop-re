@@ -1,0 +1,149 @@
+# Menus, French. UTF-8, "key = text", "|" = new line, {1} {2} = values. Read by tools/make_lang.py.
+# The player is addressed with "tu", without words that depend on the player's gender. Only the first word of a menu entry has a capital
+# (French rule), accents stand on capitals too, and a blank stands before : ? and !
+
+# --- general
+back = Retour
+on = Oui
+off = Non
+level = Niveau {1}
+# at the foot of a page, beside the picture of a key or button
+hint_select = Choisir
+hint_back = Retour
+hint_change = Changer
+# on the report cards: go on, the run is over
+hint_next = Continuer
+
+# --- main menu
+new_game = Nouvelle partie
+continue = Continuer
+options = Options
+controls = Commandes
+scores = Records
+quit = Quitter
+saved_game = Niveau {1}, encore {2} min
+saved_game_last = Niveau {1}, dernière min
+
+# --- new game
+title_modes = NOUVELLE PARTIE
+modern = Moderne
+modern_info = Avec sauvegarde.
+classic = Classique
+classic_info = Sans sauvegarde.
+hourglass = Sablier
+hourglass_info = Ni sauvegarde ni pause.
+one_life = Une seule vie
+one_life_info = Ni sauvegarde, ni pause, ni seconde chance.
+title_hourglass = SABLIER
+hourglass_warning = Le temps s'écoule même dans le menu.|Tu te lances ?
+title_one_life = UNE SEULE VIE
+one_life_warning = Le temps s'écoule même dans le menu.|La première mort met fin à la partie.|Tu te lances ?
+ready = Je me lance
+not_ready = Pas encore
+
+# --- pause
+title_pause = PAUSE
+title_running = LE SABLE S'ÉCOULE
+resume = Reprendre
+go_on = Continuer
+save = Sauvegarder
+restart = Rejouer le niveau
+main_menu = Menu principal
+save_info = Remplacera ta sauvegarde.
+save_not_here = Possible dès le niveau 3.
+save_not_now = Impossible en ce moment.
+saved = Partie sauvegardée.
+save_failed = La sauvegarde a échoué.
+restart_info = Le temps écoulé est perdu.
+
+# --- leaving a run
+title_leave = QUITTER LA PARTIE ?
+lost = Cette partie sera perdue.
+saved_stays = Tu gardes ta sauvegarde :|niveau {1}, encore {2} minutes.
+saved_stays_last = Tu gardes ta sauvegarde :|niveau {1}, dernière minute.
+stay = Non
+leave = Oui
+exit = Quitter le jeu
+
+# --- options
+title_options = OPTIONS
+language = Langue
+language_auto = Système
+full_screen = Plein écran
+picture = Image
+picture_sharp = Nette
+picture_smooth = Lissée
+picture_crt = Cathodique
+volume = Volume
+sand = Sablier
+sand_auto = Auto
+sand_info = Auto : visible sauf en mode Classique.
+rumble = Vibrations
+rumble_info = Nécessite une manette à vibrations.
+
+# --- controls
+title_controls = COMMANDES
+keyboard = Clavier
+gamepad = Manette
+do_run = Courir, se retourner
+do_jump = Sauter, grimper
+do_crouch = Se baisser, descendre
+do_careful = Marcher, s'agripper
+do_take = Boire, saisir l'épée
+do_strike = Frapper
+do_parry = Parer
+do_sheathe = Rengainer l'épée
+do_time = Temps restant
+do_restart = Rejouer le niveau
+do_save = Sauvegarder
+do_menu = Menu
+key_shift = Maj
+key_restart = Ctrl + A
+key_save = Ctrl + G
+key_menu = Échap
+key_enter = Entrée
+pad_in_menu = via le menu
+
+# --- high scores
+title_scores = RECORDS
+time_left = temps restant
+no_scores = Personne n'a encore sauvé la princesse.
+title_best = MEILLEURS TEMPS
+time_used = temps écoulé
+
+# --- after the ending
+title_card = LA PRINCESSE EST SAUVÉE
+card_mode = Mode
+card_time = Temps
+card_deaths = Morts
+card_best = Meilleur temps
+card_record = Record !
+
+# --- One Life is over
+title_lost = LA PRINCESSE T'ATTEND ENCORE
+card_reached = Tu as atteint
+
+# --- the name for the high scores, chosen with a gamepad: what up/down and three buttons do (one line: the four words together up to 200 pixels)
+name_letter = lettre
+name_next = suivante
+name_back = effacer
+name_done = OK
+# this name is entered when the player presses "done" without one; plain letters only
+name_none = PRINCE
+
+# --- message boxes of the system; {1} {2} = file names and folders
+box_no_game = {1} est introuvable.||Copie les fichiers de ton propre Prince of Persia (DOS) dans ce dossier :|{2}|Relance ensuite le programme.
+box_files = Des fichiers du jeu sont manquants ou endommagés :|{1}||Copie tous les fichiers de ton propre Prince of Persia (DOS) dans ce dossier :|{2}|Relance ensuite le programme.
+box_version = Ce n'est pas l'une des versions connues de Prince of Persia pour DOS (1.0, 1.1, 1.3 et 1.4).||Le jeu utilisera l'interpréteur intégré, qui est plus lent et n'a pas été testé avec cette version.
+box_read_only = Le programme ne peut pas écrire dans ce dossier :|{1}||Tu peux jouer, mais les sauvegardes, les records et les options seront perdus.
+box_fatal = {1}||Le fichier journal se trouve dans ce dossier :|{2}
+
+# --- first start: the player chooses their own copy (boxes and buttons of the system); {1} = file names or a folder
+setup_ask = PoP RE a besoin de ta propre copie de Prince of Persia pour DOS, version 1.0, 1.1, 1.3 ou 1.4.||Choisis son fichier zip, son PRINCE.EXE ou son dossier. Les fichiers sont copiés une seule fois ; ta copie reste intacte.
+setup_file = Choisir un fichier
+setup_folder = Choisir un dossier
+setup_cancel = Annuler
+setup_no_game = Prince of Persia est introuvable à cet endroit.||Le fichier zip ou le dossier doit contenir PRINCE.EXE.
+setup_version = C'est une autre version du jeu.||PoP RE fonctionne avec les versions 1.0, 1.1, 1.3 et 1.4 pour DOS.
+setup_files = Cette copie est incomplète. Fichiers manquants ou endommagés :|{1}
+setup_write = Impossible de copier les fichiers dans ce dossier :|{1}

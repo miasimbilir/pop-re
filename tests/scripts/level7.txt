@@ -1,0 +1,18 @@
+# Level 7 starts in mid-air: Shift grabs the ledge, climb up, run right; Ctrl+A and fall to death without Shift; joystick key without a joystick.
+# args megahit 7
+# duration 40000
+100 down shift
+4000 down up
+6000 up up
+6200 up shift
+8000 down right
+11000 up right
+12000 press ctrl+j
+14000 press ctrl+a
+22000 press space
+24000 press u
+26000 press n
+28000 press shift+b
+30000 press shift+b
+32000 press shift+i
+35000 press shift+i

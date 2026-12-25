@@ -1,0 +1,57 @@
+# Keyboard and gamepad in turn on every page of the main menu and in the pause menu: the line at the foot and the controls page follow the
+# device touched last (keys and buttons without a meaning, stick, trigger), the pad comes and goes. At 10.3 s the last row of the main menu:
+# the link of the credit line, only logged here. The game itself must not notice any of it.
+# set ui=1 language=tr
+# duration 42000
+5600 press space
+6200 press down
+6600 press enter
+6900 press up
+7100 press up
+7300 press enter
+7600 down pad:attach
+8200 press pad:y
+8800 press g
+9400 press pad:b
+9700 press pad:b
+9900 press pad:dpup
+10100 press pad:dpup
+10300 press pad:a
+10500 press down
+10650 press pad:dpdown
+10800 press pad:a
+11000 press pad:dpright
+11600 press left
+12000 press pad:lefttrigger
+12600 down pad:stickdown
+13800 up pad:stickdown
+14200 press esc
+14800 press pad:dpdown
+15600 press pad:a
+16400 press f5
+17000 press pad:start
+17600 press up
+17900 press up
+18600 press enter
+19200 press pad:dpdown
+19600 press pad:dpdown
+20000 press enter
+20600 press pad:a
+27000 down pad:dpright
+27800 up pad:dpright
+28200 press pad:start
+28800 press down
+29400 press pad:rightshoulder
+30000 down pad:detach
+30600 press enter
+31200 press esc
+32000 press esc
+33000 down right
+33700 up right
+34000 down pad:attach
+34600 press pad:west
+35400 press esc
+36000 press up
+36400 press pad:a
+37000 press pad:b
+37600 press pad:b

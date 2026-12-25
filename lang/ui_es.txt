@@ -1,0 +1,148 @@
+# Menus, Spanish (neutral: Spain and Latin America). UTF-8, "key = text", "|" = new line, {1} {2} = values. Read by tools/make_lang.py.
+# The player is addressed with "tú". Only the first word of an entry has a capital, as usual in Spanish.
+
+# --- general
+back = Volver
+on = Sí
+off = No
+level = Nivel {1}
+# at the foot of a page, beside the picture of a key or button
+hint_select = Elegir
+hint_back = Volver
+hint_change = Cambiar
+# on the report cards: go on, the run is over
+hint_next = Continuar
+
+# --- main menu
+new_game = Nueva partida
+continue = Continuar
+options = Opciones
+controls = Controles
+scores = Récords
+quit = Salir
+saved_game = Nivel {1} - quedan {2} min
+saved_game_last = Nivel {1} - último minuto
+
+# --- new game
+title_modes = NUEVA PARTIDA
+modern = Moderno
+modern_info = Puedes guardar.
+classic = Clásico
+classic_info = Sin guardado.
+hourglass = Reloj de arena
+hourglass_info = Sin guardado ni pausas.
+one_life = Una sola vida
+one_life_info = Sin guardado ni pausas. Si mueres, se acabó.
+title_hourglass = RELOJ DE ARENA
+hourglass_warning = El tiempo corre incluso en el menú.|¿Te atreves?
+title_one_life = UNA SOLA VIDA
+one_life_warning = El tiempo corre incluso en el menú.|A la primera muerte se acaba la partida.|¿Te atreves?
+ready = Me atrevo
+not_ready = Todavía no
+
+# --- pause
+title_pause = PAUSA
+title_running = LA ARENA SIGUE CAYENDO
+resume = Reanudar
+go_on = Continuar
+save = Guardar partida
+restart = Reiniciar nivel
+main_menu = Menú principal
+save_info = Reemplaza la anterior.
+save_not_here = Disponible desde el nivel 3.
+save_not_now = Ahora no se puede guardar.
+saved = Partida guardada.
+save_failed = No se pudo guardar.
+restart_info = El tiempo gastado no vuelve.
+
+# --- leaving a run
+title_leave = ¿ABANDONAR LA PARTIDA?
+lost = Esta partida se perderá.
+saved_stays = Tu partida sigue guardada:|nivel {1}, quedan {2} minutos.
+saved_stays_last = Tu partida sigue guardada:|nivel {1}, último minuto.
+stay = No
+leave = Sí
+exit = Salir del juego
+
+# --- options
+title_options = OPCIONES
+language = Idioma
+language_auto = Sistema
+full_screen = Pantalla completa
+picture = Imagen
+picture_sharp = Nítida
+picture_smooth = Suave
+picture_crt = CRT
+volume = Volumen
+sand = Reloj de arena
+sand_auto = Automático
+sand_info = Automático: oculto solo en el modo Clásico.
+rumble = Vibración
+rumble_info = Requiere un mando con vibración.
+
+# --- controls
+title_controls = CONTROLES
+keyboard = Teclado
+gamepad = Mando
+do_run = Correr, girarse
+do_jump = Saltar, trepar
+do_crouch = Agacharse, bajar
+do_careful = Caminar, agarrarse
+do_take = Beber, tomar espada
+do_strike = Atacar
+do_parry = Bloquear
+do_sheathe = Envainar espada
+do_time = Tiempo restante
+do_restart = Reiniciar nivel
+do_save = Guardar partida
+do_menu = Menú
+key_shift = Mayús
+key_restart = Ctrl + A
+key_save = Ctrl + G
+key_menu = Esc
+key_enter = Enter
+pad_in_menu = en el menú
+
+# --- high scores
+title_scores = RÉCORDS
+time_left = tiempo restante
+no_scores = Nadie ha salvado a la princesa todavía.
+title_best = MEJORES TIEMPOS
+time_used = tiempo total
+
+# --- after the ending
+title_card = LA PRINCESA ESTÁ A SALVO
+card_mode = Modo
+card_time = Tiempo
+card_deaths = Muertes
+card_best = Mejor tiempo
+card_record = ¡Nuevo récord!
+
+# --- One Life is over
+title_lost = LA PRINCESA AÚN TE ESPERA
+card_reached = Progreso
+
+# --- the name for the high scores, chosen with a gamepad: what up/down and three buttons do (one line: the four words together up to 200 pixels)
+name_letter = letra
+name_next = siguiente
+name_back = borrar
+name_done = listo
+# this name is entered when the player presses "done" without one; plain letters only
+name_none = PRINCIPE
+
+# --- message boxes of the system; {1} {2} = file names and folders
+box_no_game = No se encontró {1}.||Copia los archivos de tu propio Prince of Persia (DOS) en esta carpeta:|{2}|Después, vuelve a iniciar el programa.
+box_files = Faltan archivos del juego o están dañados:|{1}||Copia todos los archivos de tu propio Prince of Persia (DOS) en esta carpeta:|{2}|Después, vuelve a iniciar el programa.
+box_version = Esta no es ninguna de las versiones conocidas de Prince of Persia para DOS (1.0, 1.1, 1.3 y 1.4).||El juego usará el intérprete integrado, que es más lento y no se ha probado con esta versión.
+box_read_only = El programa no puede escribir en esta carpeta:|{1}||Puedes jugar, pero se perderán las partidas guardadas, los récords y las opciones.
+box_fatal = {1}||El archivo de registro está en esta carpeta:|{2}
+
+# --- first start: the player chooses their own copy (boxes and buttons of the system); {1} = file names or a folder
+setup_ask = PoP RE necesita tu propia copia de Prince of Persia para DOS, versión 1.0, 1.1, 1.3 o 1.4.||Elige su archivo zip, su PRINCE.EXE o su carpeta. Los archivos se copian una sola vez; tu copia no cambia.
+setup_file = Elegir archivo
+setup_folder = Elegir carpeta
+setup_cancel = Cancelar
+setup_no_game = No se encontró Prince of Persia ahí.||El archivo zip o la carpeta debe contener PRINCE.EXE.
+setup_version = Esta es otra versión del juego.||PoP RE funciona con las versiones 1.0, 1.1, 1.3 y 1.4 para DOS.
+setup_files = Esta copia no está completa. Faltan o están dañados:|{1}
+setup_write = No se pudieron copiar los archivos en esta carpeta:|{1}

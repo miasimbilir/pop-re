@@ -1,0 +1,17 @@
+# Level 14: button, gates, to the princess, ending, name for the hall of fame (writes PRINCE.HOF), title again.
+# args megahit 14
+# duration 175000
+3000 press space
+9000 down right
+10800 up right
+12200 down left
+29000 up left
+72000 press shift+t
+72400 press e
+72800 press s
+73200 press t
+73600 press space
+74000 press 1
+74400 press 2
+74800 press backspace
+76000 press enter

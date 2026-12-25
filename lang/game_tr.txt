@@ -1,0 +1,89 @@
+# Turkish texts for the game's own messages, story pages and titles. UTF-8. "key = text", | = line break, {1} {2} {3} = the values
+# of the original message in their original order. "#@ <width>x<lines>" = the box of the next key in pixels and lines,
+# status = the message line at the bottom: one line, capitals only, because nothing below the base line is on the screen.
+# The game's own texts are not in this file: src/hooks/text.c finds them in the player's copy of the program.
+# The player is addressed with "sen". The vizier is Vezir Cafer.
+
+# ---- message line
+#@ 180x1 status
+level = BÖLÜM {1}
+#@ 180x1 status
+minutes_left = {1} DAKİKA KALDI
+#@ 180x1 status
+seconds_left = {1} SANİYE KALDI
+#@ 180x1 status
+one_second_left = 1 SANİYE KALDI
+#@ 180x1 status
+time_expired = SÜREN DOLDU!
+#@ 180x1 status
+press_button = DEVAM İÇİN BİR TUŞA BAS
+#@ 180x1 status
+paused = OYUN DURAKLATILDI
+#@ 180x1 status
+sound_on = SES AÇIK
+#@ 180x1 status
+sound_off = SES KAPALI
+#@ 180x1 status
+joystick_mode = JOYSTICK MODU
+#@ 180x1 status
+joystick_not_found = JOYSTICK BULUNAMADI
+#@ 180x1 status
+joystick_unavailable = JOYSTICK KULLANILAMIYOR
+#@ 180x1 status
+keyboard_mode = KLAVYE MODU
+#@ 180x1 status
+game_saved = OYUN KAYDEDİLDİ
+#@ 180x1 status
+game_not_saved = OYUN KAYDEDİLEMEDİ
+# only the copy protection level, which version 1.0 never shows
+#@ 180x1 status
+potion_status = SAYFA {3} SATIR {2} SÖZCÜK {1}
+
+# ---- whole screen, centred
+#@ 320x1
+loading = Yükleniyor. . . .
+
+# ---- message box
+#@ 204x6
+potion_dialog = El kitabının {3}. sayfasında,|{2}. satırdaki {1}. sözcüğün|ilk harfini taşıyan iksiri iç.||Devam etmek için bir tuşa bas.
+# any other message, {1} = the message itself
+any_message = {1}||Devam etmek için bir tuşa bas.
+#@ 204x6
+system_error = Sistem hatası.||DOS'a dönmek için bir tuşa bas.
+#@ 204x6
+drive_protected = {1}: sürücüsü yazmaya karşı|korumalı. Lütfen korumayı kaldır.||Tekrar denemek için bir tuşa bas.
+#@ 204x6
+drive_not_ready = {1}: sürücüsü hazır değil.|Disket takılı, kapak kapalı mı?||Tekrar denemek için bir tuşa bas.
+#@ 204x6
+drive_unreadable = {1}: sürücüsündeki disket|okunamıyor ya da biçimi bozuk.||Başka bir disket tak ve|devam etmek için bir tuşa bas.
+#@ 204x5
+insert_disk = Lütfen {2}: sürücüsüne şunu tak:|{1}|ve <ENTER> tuşuna bas.
+# {1} = blank and number of the disk
+disk_name = Prince of Persia{1}. Disk
+#@ 204x6
+no_memory = Yetersiz bellek.||DOS'a dönmek için bir tuşa bas.
+# 1.4 at the start, when its sound driver finds no card; they stand in any_message
+#@ 204x3
+no_digital_sound = Dijital ses kartı başlatılamadı.|Dijital sesler çalınmayacak.
+#@ 204x3
+no_midi_sound = MIDI ses kartı başlatılamadı.|Müzik çalınmayacak.
+
+# ---- pages of the title sequence and the ending. They are set with letters cut from the player's own pictures (src/hooks/text_story.c).
+# The first letter becomes the large initial (possible: I S Z m t). The text is filled automatically; | forces a new line. A letter that does not
+# exist, a page that does not fit and all other mistakes are reported by  py -3 tools/make_lang.py check original/v10/game/PRINCE.EXE
+# 7 lines
+story_absence = Sultanın yokluğunda Vezir Cafer, zulmün demir yumruğuyla hüküm sürer. Onunla taht arasında tek bir engel kalmıştır:|Sultanın dünyalar güzeli gencecik kızı…
+# 7 lines
+story_marry = mühlet bir saattir: Prenses ya Cafer'le evlenecek ya da ölecek. Artık tek umudu, gönül verdiği o yiğit delikanlıdır. Bilmez ki sevdiği çoktan Cafer'in zindanındadır…
+# 8 lines, the ending
+story_ending = Zalim Cafer öldü, saltanatı yerle bir oldu. Ülkenin dört bir yanında Pers halkı Prensesini selamlıyor… ve onu karanlığın elinden kurtaran yiğidi. O artık bir yabancı değil; bundan böyle herkes onu tek bir adla anacak… PERS PRENSİ.
+# left column of the credits, the names stay; at most 122 pixels
+credit_program = Programlama
+credit_graphics = Çizimler
+credit_sound = Ses tasarımı
+credit_music = Müzik
+credit_producer = Yapımcı
+credit_director = Yönetmen
+# under the publisher's logo, and the author's line (2 lines)
+title_presents = sunar
+title_game = Jordan Mechner|oyunu

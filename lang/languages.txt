@@ -1,0 +1,9 @@
+# The languages of the program: code (ISO 639-1) = own name, in the order of the options page. The first one, English, is the language of the
+# game itself: it has only a ui file, and its texts stand in for missing ones. Every other line needs lang/ui_<code>.txt and lang/game_<code>.txt.
+en = English
+tr = Türkçe
+es = Español
+fr = Français
+it = Italiano
+de = Deutsch
+pt = Português

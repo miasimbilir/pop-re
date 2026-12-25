@@ -1,0 +1,20 @@
+# Skip to level 3 with the cheat key, save (Ctrl+G), title (Ctrl+R), load (Ctrl+L), sound off/on, version, keyboard mode, quit (Ctrl+Q).
+# args megahit
+# duration 90000
+3000 press space
+9000 press shift+l
+16000 press space
+23000 press shift+l
+30000 press space
+36000 press ctrl+g
+38000 down right
+39000 up right
+41000 press ctrl+r
+47000 press ctrl+l
+58000 press ctrl+s
+59500 press ctrl+s
+61000 press ctrl+v
+63000 press ctrl+k
+65000 down left
+66500 up left
+70000 press ctrl+q

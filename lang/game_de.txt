@@ -1,0 +1,89 @@
+# German texts for the game's own messages, story pages and titles. UTF-8. "key = text", | = line break, {1} {2} {3} = the values
+# of the original message in their original order. "#@ <width>x<lines>" = the box of the next key in pixels and lines,
+# status = the message line at the bottom: one line, capitals only, because nothing below the base line is on the screen.
+# The game's own texts are not in this file: src/hooks/text.c finds them in the player's copy of the program.
+# The player is addressed with "du". The vizier is Großwesir Jaffar.
+
+# ---- message line
+#@ 180x1 status
+level = LEVEL {1}
+#@ 180x1 status
+minutes_left = NOCH {1} MINUTEN
+#@ 180x1 status
+seconds_left = NOCH {1} SEKUNDEN
+#@ 180x1 status
+one_second_left = NOCH 1 SEKUNDE
+#@ 180x1 status
+time_expired = DIE ZEIT IST ABGELAUFEN!
+#@ 180x1 status
+press_button = WEITER MIT BELIEBIGER TASTE
+#@ 180x1 status
+paused = PAUSE
+#@ 180x1 status
+sound_on = TON AN
+#@ 180x1 status
+sound_off = TON AUS
+#@ 180x1 status
+joystick_mode = STEUERUNG: JOYSTICK
+#@ 180x1 status
+joystick_not_found = KEIN JOYSTICK GEFUNDEN
+#@ 180x1 status
+joystick_unavailable = JOYSTICK NICHT VERFÜGBAR
+#@ 180x1 status
+keyboard_mode = STEUERUNG: TASTATUR
+#@ 180x1 status
+game_saved = SPIEL GESPEICHERT
+#@ 180x1 status
+game_not_saved = SPEICHERN FEHLGESCHLAGEN
+# only the copy protection level, which version 1.0 never shows
+#@ 180x1 status
+potion_status = SEITE {3} ZEILE {2} WORT {1}
+
+# ---- whole screen, centred
+#@ 320x1
+loading = Wird geladen . . .
+
+# ---- message box
+#@ 204x6
+potion_dialog = Trink den Trank mit dem|Anfangsbuchstaben von Wort {1}|in Zeile {2} auf Seite {3}|des Handbuchs.||Weiter mit beliebiger Taste.
+# any other message, {1} = the message itself
+any_message = {1}||Weiter mit beliebiger Taste.
+#@ 204x6
+system_error = Systemfehler.||Drücke eine Taste, um zu DOS|zurückzukehren.
+#@ 204x6
+drive_protected = Die Diskette in Laufwerk {1}: ist|schreibgeschützt. Bitte entferne|den Schreibschutz.||Drücke eine Taste, um es|noch einmal zu versuchen.
+#@ 204x6
+drive_not_ready = Laufwerk {1}: ist nicht bereit.|Ist eine Diskette eingelegt und|das Laufwerk geschlossen?||Drücke eine Taste, um es|noch einmal zu versuchen.
+#@ 204x6
+drive_unreadable = Die Diskette in Laufwerk {1}: ist|unlesbar oder falsch formatiert.||Lege eine andere Diskette ein|und drücke eine Taste.
+#@ 204x5
+insert_disk = Bitte lege|{1}|in Laufwerk {2}: ein|und drücke <ENTER>.
+# {1} = blank and number of the disk
+disk_name = Prince of Persia, Diskette{1}
+#@ 204x6
+no_memory = Zu wenig Speicher.||Drücke eine Taste, um zu DOS|zurückzukehren.
+# 1.4 at the start, when its sound driver finds no card; they stand in any_message
+#@ 204x3
+no_digital_sound = Die digitale Soundkarte wurde|nicht initialisiert.|Es gibt keine digitalen Klänge.
+#@ 204x3
+no_midi_sound = Die MIDI-Soundkarte wurde|nicht initialisiert.|Es gibt keine Musik.
+
+# ---- pages of the title sequence and the ending. They are set with letters cut from the player's own pictures (src/hooks/text_story.c).
+# The first letter becomes the large initial (possible: I S Z m t). The text is filled automatically; | forces a new line. A letter that does not
+# exist, a page that does not fit and all other mistakes are reported by  py -3 tools/make_lang.py check original/v10/game/PRINCE.EXE
+# 7 lines
+story_absence = In fernen Landen weilt der Sultan, und daheim knechtet Großwesir Jaffar das Volk mit eiserner Faust. Nur eine trennt ihn noch vom Thron: des Sultans liebliche Tochter …
+# 7 lines
+story_marry = mit Jaffar vermählt … oder tot, ehe die Stunde verrinnt. Nun hofft die Prinzessin allein auf ihren tapferen Liebsten. Sie ahnt nicht, dass er längst in Jaffars Verlies liegt …
+# 8 lines, the ending
+story_ending = tot ist der Tyrann Jaffar, seine Macht gebrochen. Das ganze Land huldigt der Prinzessin … und dem tapferen Jüngling, der sie den Mächten der Finsternis entriss. Er ist kein Fremder mehr. Von diesem Tage an soll er heißen …|PRINZ VON PERSIEN.
+# left column of the credits, the names stay; at most 122 pixels
+credit_program = Programmierung
+credit_graphics = Grafik
+credit_sound = Sounddesign
+credit_music = Musik
+credit_producer = Produktion
+credit_director = Regie
+# under the publisher's logo, and the author's line (2 lines)
+title_presents = präsentiert
+title_game = ein Spiel von|Jordan Mechner

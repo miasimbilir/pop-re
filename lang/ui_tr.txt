@@ -1,0 +1,148 @@
+# Menüler, Türkçe. UTF-8, "anahtar = metin", "|" = yeni satır, {1} {2} = değerler. tools/make_lang.py okur.
+# Oyuncuya "sen" diye seslenilir.
+
+# --- genel
+back = Geri
+on = Açık
+off = Kapalı
+level = Bölüm {1}
+# altta, tuşun ya da düğmenin resminin yanında
+hint_select = Seç
+hint_back = Geri
+hint_change = Değiştir
+# karnelerin altında
+hint_next = Devam
+
+# --- ana menü
+new_game = Yeni Oyun
+continue = Devam Et
+options = Seçenekler
+controls = Kontroller
+scores = Rekorlar
+quit = Çıkış
+saved_game = Bölüm {1} - {2} dakika kaldı
+saved_game_last = Bölüm {1} - son dakika
+
+# --- yeni oyun
+title_modes = YENİ OYUN
+modern = Modern
+modern_info = Kayıt serbest.
+classic = Klasik
+classic_info = Kayıt yok.
+hourglass = Kum Saati
+hourglass_info = Kayıt yok, mola yok.
+one_life = Tek Nefes
+one_life_info = Kayıt yok, mola yok, ölürsen biter.
+title_hourglass = KUM SAATİ
+hourglass_warning = Süre menüde bile akar.|Hazır mısın?
+title_one_life = TEK NEFES
+one_life_warning = Süre menüde bile akar.|İlk ölümde oyun biter.|Hazır mısın?
+ready = Hazırım
+not_ready = Henüz Değil
+
+# --- duraklatma
+title_pause = DURAKLATILDI
+title_running = KUM AKIYOR
+resume = Devam Et
+go_on = Devam Et
+save = Oyunu Kaydet
+restart = Bölümü Tekrarla
+main_menu = Ana Menü
+save_info = Önceki kaydın yerine geçer.
+save_not_here = Kayıt 3. bölümde açılır.
+save_not_now = Şu anda kaydedilemez.
+saved = Oyun kaydedildi.
+save_failed = Oyun kaydedilemedi.
+restart_info = Geçen süre geri gelmez.
+
+# --- oyunu bırakma
+title_leave = OYUNU BIRAKIYOR MUSUN?
+lost = Bu oyun kaybolacak.
+saved_stays = Kaydın duruyor:|{1}. bölüm, {2} dakika kaldı.
+saved_stays_last = Kaydın duruyor:|{1}. bölüm, son dakika.
+stay = Hayır
+leave = Evet
+exit = Oyunu Kapat
+
+# --- seçenekler
+title_options = SEÇENEKLER
+language = Dil
+language_auto = Sistem
+full_screen = Tam Ekran
+picture = Görüntü
+picture_sharp = Keskin
+picture_smooth = Yumuşak
+picture_crt = CRT
+volume = Ses
+sand = Kum Saati
+sand_auto = Otomatik
+sand_info = Otomatik: Klasik modda gizlidir.
+rumble = Titreşim
+rumble_info = Titreşimli bir oyun kolu gerekir.
+
+# --- kontroller
+title_controls = KONTROLLER
+keyboard = Klavye
+gamepad = Oyun Kolu
+do_run = Koş, dön
+do_jump = Zıpla, tırman
+do_crouch = Eğil, aşağı in
+do_careful = Dikkatli yürü, tutun
+do_take = İksiri iç, kılıcı al
+do_strike = Kılıç savur
+do_parry = Savuştur
+do_sheathe = Kılıcı kınına koy
+do_time = Kalan süreyi gör
+do_restart = Bölümü tekrarla
+do_save = Oyunu kaydet
+do_menu = Menü
+key_shift = Shift
+key_restart = Ctrl + A
+key_save = Ctrl + G
+key_menu = Esc
+key_enter = Enter
+pad_in_menu = menüden
+
+# --- rekorlar
+title_scores = REKORLAR
+time_left = kalan süre
+no_scores = Prensesi henüz kimse kurtaramadı.
+title_best = EN İYİ SÜRELER
+time_used = geçen süre
+
+# --- oyunun sonu
+title_card = PRENSES KURTULDU
+card_mode = Mod
+card_time = Süre
+card_deaths = Ölüm sayısı
+card_best = En iyi süre
+card_record = Yeni rekor!
+
+# --- Tek Nefes bitti
+title_lost = PRENSES SENİ BEKLİYOR
+card_reached = Ulaştığın yer
+
+# --- rekor listesine oyun koluyla ad yazma: yukarı/aşağı ve üç düğme ne yapar (tek satır: dört sözcük birlikte en çok 200 piksel)
+name_letter = harf
+name_next = sonraki
+name_back = sil
+name_done = bitti
+# ad yazmadan "bitti" denirse bu ad girilir; yalnız düz harfler
+name_none = PRENS
+
+# --- sistemin ileti kutuları; {1} {2} = dosya adları ve klasörler
+box_no_game = {1} bulunamadı.||Kendi Prince of Persia (DOS) oyununun dosyalarını şu klasöre kopyala:|{2}|Sonra programı yeniden başlat.
+box_files = Oyunun bazı dosyaları eksik ya da bozuk:|{1}||Kendi Prince of Persia (DOS) oyununun bütün dosyalarını şu klasöre kopyala:|{2}|Sonra programı yeniden başlat.
+box_version = Bu, Prince of Persia'nın bilinen DOS sürümlerinden (1.0, 1.1, 1.3, 1.4) biri değil.||Oyun yerleşik yorumlayıcıyla çalışacak. Bu daha yavaştır ve bu sürümle denenmemiştir.
+box_read_only = Program şu klasöre yazamıyor:|{1}||Oynayabilirsin, ama kayıtlar, rekorlar ve seçenekler saklanmaz.
+box_fatal = {1}||Günlük dosyası şu klasörde:|{2}
+
+# --- first start: the player chooses their own copy (boxes and buttons of the system); {1} = file names or a folder
+setup_ask = PoP RE için kendi Prince of Persia kopyan gerekiyor (DOS; 1.0, 1.1, 1.3 ya da 1.4 sürümü).||Oyunun zip dosyasını, PRINCE.EXE dosyasını ya da klasörünü seç. Dosyalar bir kez kopyalanır, senin kopyan olduğu gibi kalır.
+setup_file = Dosya Seç
+setup_folder = Klasör Seç
+setup_cancel = Vazgeç
+setup_no_game = Orada Prince of Persia bulunamadı.||Zip dosyasının ya da klasörün içinde PRINCE.EXE olmalı.
+setup_version = Bu, oyunun başka bir sürümü.||PoP RE, DOS için çıkan 1.0, 1.1, 1.3 ve 1.4 sürümleriyle çalışır.
+setup_files = Bu kopya eksik. Bulunamayan ya da bozuk dosyalar:|{1}
+setup_write = Dosyalar şu klasöre kopyalanamadı:|{1}
