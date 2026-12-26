@@ -103,9 +103,8 @@ static bool find_file(const char *name, char *path, size_t size, bool *in_save) 
     const char *driver = setup_driver(name);
     if (driver) {                               /* flat in our own copy, in a subfolder on the disk of the game */
         char dir[1100];
-        snprintf(dir, sizeof dir, "%s/SNDDRVRS", g_game_dir);
         *in_save = false;
-        if (host_find(g_game_dir, driver, path, size) || host_find(dir, driver, path, size)) return true;
+        if (host_find(g_game_dir, driver, path, size) || (host_drivers_dir(dir, sizeof dir) && host_find(dir, driver, path, size))) return true;
     }
     *in_save = true;
     if (host_find(g_save_dir, name, path, size)) return true;

@@ -147,3 +147,4 @@ setup_no_game = Prince of Persia est introuvable à cet endroit.||Le fichier zip
 setup_version = C'est une autre version du jeu.||PoP RE fonctionne avec les versions 1.0, 1.1, 1.3 et 1.4 pour DOS.
 setup_files = Cette copie est incomplète. Fichiers manquants ou endommagés :|{1}
 setup_write = Impossible de copier les fichiers dans ce dossier :|{1}
+setup_dialog = Impossible d'ouvrir une fenêtre de choix de fichiers.||Lance le programme une fois depuis un terminal avec ta copie :|pop-re --prepare --game=<fichier zip ou dossier>

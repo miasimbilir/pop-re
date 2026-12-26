@@ -7,6 +7,7 @@
  * POP_CLOCK=fixed (date and time as in automated runs); more variables for tests are in automation.c. */
 #include "host.h"
 #include "../runtime/versions.h"
+#include <locale.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -32,6 +33,20 @@ static const char *option(int argc, char **argv, const char *name) {    /* --nam
     return NULL;
 }
 
+/* A file or folder in dir; upper and lower case are the same, on Linux too. */
+static SDL_PathType find_in(const char *dir, const char *name, char *path, size_t size) {
+    SDL_PathInfo info;
+    int n = 0;
+    SDL_snprintf(path, size, "%s/%s", dir, name);
+    if (SDL_GetPathInfo(path, &info)) return info.type;
+    char **found = SDL_GlobDirectory(dir, name, SDL_GLOB_CASEINSENSITIVE, &n);
+    if (n) SDL_snprintf(path, size, "%s/%s", dir, found[0]);
+    SDL_free(found);
+    return n && SDL_GetPathInfo(path, &info) ? info.type : SDL_PATHTYPE_NONE;
+}
+static bool file_in(const char *dir, const char *name, char *path, size_t size) { return find_in(dir, name, path, size) == SDL_PATHTYPE_FILE; }
+bool host_drivers_dir(char *path, size_t size) { return find_in(g_game_dir, "SNDDRVRS", path, size) == SDL_PATHTYPE_DIRECTORY; }
+
 static void find_data_dir(const char *arg) {
     const char *base = SDL_GetBasePath();
     char next_to_program[1024];
@@ -42,28 +57,16 @@ static void find_data_dir(const char *arg) {
     set_dir(g_data_dir, dir);
 }
 static bool find_game_dir(const char *arg, const char *exe) {
-    char in_data[1100];
+    char in_data[1100], path[1200];
     SDL_snprintf(in_data, sizeof in_data, "%s/game", g_data_dir);
     const char *asked = arg ? arg : SDL_getenv("POP_GAME"), *places[] = { in_data, SOURCE_TREE_GAME };
-    if (asked) { set_dir(g_game_dir, asked); return exists(g_game_dir, exe); }
-    for (int i = 0; i < 2; i++) if (exists(places[i], exe)) { set_dir(g_game_dir, places[i]); return true; }
+    if (asked) { set_dir(g_game_dir, asked); return file_in(g_game_dir, exe, path, sizeof path); }
+    for (int i = 0; i < 2; i++) if (file_in(places[i], exe, path, sizeof path)) { set_dir(g_game_dir, places[i]); return true; }
     set_dir(g_game_dir, in_data);
     return false;
 }
 
-/* Path of a file as the game sees it: first the writable folder, then the game folder; upper and lower case are the same. */
-static bool file_in(const char *dir, const char *name, char *path, size_t size) {
-    SDL_PathInfo info;
-    int n = 0;
-    SDL_snprintf(path, size, "%s/%s", dir, name);
-    if (!SDL_GetPathInfo(path, &info)) {
-        char **found = SDL_GlobDirectory(dir, name, SDL_GLOB_CASEINSENSITIVE, &n);
-        if (n) SDL_snprintf(path, size, "%s/%s", dir, found[0]);
-        SDL_free(found);
-        if (!n || !SDL_GetPathInfo(path, &info)) return false;
-    }
-    return info.type == SDL_PATHTYPE_FILE;
-}
+/* Path of a file as the game sees it: first the writable folder, then the game folder. */
 bool host_find_file(const char *name, char *path, size_t size) {
     return file_in(g_save_dir, name, path, size) || file_in(g_game_dir, name, path, size);
 }
@@ -86,8 +89,7 @@ bool game_data_whole(const char *name, const uint8_t *h, size_t head, int64_t si
 static bool game_file_whole(const char *name) {
     char path[1200], drivers[1100];
     uint8_t h[0x9C];
-    SDL_snprintf(drivers, sizeof drivers, "%s/SNDDRVRS", g_game_dir);
-    if (!host_find_file(name, path, sizeof path) && !file_in(drivers, name, path, sizeof path)) return false;
+    if (!host_find_file(name, path, sizeof path) && !(host_drivers_dir(drivers, sizeof drivers) && file_in(drivers, name, path, sizeof path))) return false;
     SDL_IOStream *f = SDL_IOFromFile(path, "rb");
     size_t head = f ? SDL_ReadIO(f, h, sizeof h) : 0;
     bool whole = game_data_whole(name, h, head, f ? SDL_GetIOSize(f) : 0);
@@ -109,7 +111,7 @@ static bool game_files_whole(void) {
 /* Translated code belongs to one exact executable; any other one runs on the interpreter. False: files of the game are missing. */
 static bool choose_engine(const char *exe) {
     char path[1200], sha[65], known[80];
-    SDL_snprintf(path, sizeof path, "%s/%s", g_game_dir, exe);
+    file_in(g_game_dir, exe, path, sizeof path);
     size_t n = 0;
     void *data = SDL_LoadFile(path, &n);
     if (!data) fatal("cannot read %s: %s", path, SDL_GetError());
@@ -147,6 +149,14 @@ static void on_crash(int sig) {
     _Exit(5);
 }
 
+/* The plain X11 message box ends a text at its first accented letter when the language of the system is chosen but not installed. */
+static void check_locale(void) {
+#ifndef _WIN32
+    if (!setlocale(LC_CTYPE, "")) setenv("LC_ALL", "C.UTF-8", 1);
+    setlocale(LC_CTYPE, "C");
+#endif
+}
+
 int main(int argc, char **argv) {
     const char *v, *exe = (v = SDL_getenv("POP_EXE")) ? v : "PRINCE.EXE";
     char path[1200];
@@ -156,6 +166,7 @@ int main(int argc, char **argv) {
         if (g_dos_args[0]) SDL_strlcat(g_dos_args, " ", sizeof g_dos_args);
         SDL_strlcat(g_dos_args, argv[i], sizeof g_dos_args);
     }
+    check_locale();
     if ((v = SDL_getenv("POP_ARGS"))) SDL_strlcpy(g_dos_args, v, sizeof g_dos_args);
     g_automated = (v = SDL_getenv("POP_AUTO")) && atoi(v);
 

@@ -25,14 +25,12 @@
   "start": {
     "program": [
       "pop-re.exe",
-      "PoP RE.app",
       "pop-re"
     ]
   },
   "prepare": {
     "program": [
       "pop-re.exe",
-      "PoP RE.app",
       "pop-re"
     ],
     "args": [

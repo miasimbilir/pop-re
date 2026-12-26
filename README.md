@@ -8,7 +8,7 @@ The game itself plays exactly as it did in 1990. All four DOS releases work: **1
 
 ## What it adds
 
-* **Native 64-bit Windows program**: no DOSBox, no settings to look up.
+* **Native 64-bit program for Windows and Linux**: no DOSBox, no settings to look up.
 * **Full screen** with the right 4:3 shape, or a window (Alt+Enter), and three pictures: Sharp, Smooth and CRT.
 * **A title menu and a pause menu** in the game's own font and style, for keyboard and gamepad.
 * **Four ways to play**, each one a step harder than the one before:
@@ -34,8 +34,9 @@ What it does not add, on purpose: checkpoints, rewinding, extra time. Sixty minu
 
 ## Your copy of the game
 
-Start `pop-re.exe`. The first time it asks for your copy: its **zip file**, its **`PRINCE.EXE`** or its **folder**. The files are
-copied once to `recompdata/game` next to the program (or to `RECOMPLAUNCHER_DATA`); your copy stays as it is. To change to another
+Start `pop-re.exe` (Linux: `./pop-re`). The first time it asks for your copy: its **zip file**, its **`PRINCE.EXE`** or its **folder**. The files are
+copied once to `recompdata/game` next to the program (or to `RECOMPLAUNCHER_DATA`); your copy stays as it is. On a Linux system without
+a window for choosing files, start it once with `./pop-re --prepare --game=<zip file or folder>`. To change to another
 release later, delete `recompdata/game` and start again: settings, saves and scores stay and work with every release.
 
 The translated code belongs to exact files, so these four `PRINCE.EXE` are accepted:
@@ -110,6 +111,22 @@ py -3 tools/make_icon.py <path to your TITLE.DAT> gen       # program icon from 
 sh tools/build.sh                                           # -> build/Release/pop-re.exe
 sh tests/run.sh quick                                       # optional; needs the game in original/, see tools/versions.py
 ```
+
+## Building (Linux)
+
+Requirements: a C compiler, CMake, SDL3 3.4 or later (another place than the system: `CMAKE_PREFIX_PATH`), Python 3 with `capstone`.
+
+```sh
+python3 tools/recompile.py <path to your PRINCE.EXE>        # as above
+sh tools/build-linux.sh                                     # -> build-linux/pop-re
+
+# the release zip, for a package with its own SDL3
+cmake --install build-linux --prefix stage && cp -L <SDL3 folder>/lib/libSDL3.so.0 stage/
+python3 tools/package.py linux stage                        # -> package/output
+```
+
+The release is built on Ubuntu 22.04, needs glibc 2.34 or later and carries its own `libSDL3.so.0`. It has not been tried on a
+Steam Deck yet. With the same input the Windows and the Linux program go through exactly the same states, pictures and sound.
 
 RecompLauncher uses `pop-re --prepare --game=<copy>` and `pop-re --identify --game=<copy>`.
 

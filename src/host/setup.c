@@ -323,12 +323,13 @@ int setup_command(bool identify, const char *from) {
 
 /* ---- first start ---- */
 static char g_chosen[1024];
-static SDL_AtomicInt g_answer;                  /* 0 = still open, 1 = chosen, 2 = nothing */
+static SDL_AtomicInt g_answer;                  /* 0 = still open, 1 = chosen, 2 = nothing, 3 = no such window on this system */
 static void SDLCALL chosen(void *user, const char *const *files, int filter) {
     (void)user; (void)filter;
     bool some = files && files[0];
     if (some) SDL_strlcpy(g_chosen, files[0], sizeof g_chosen);
-    SDL_SetAtomicInt(&g_answer, some ? 1 : 2);
+    if (!files) log_msg("setup: file dialog: %s", SDL_GetError());
+    SDL_SetAtomicInt(&g_answer, some ? 1 : files ? 2 : 3);
 }
 bool setup_ask(void) {                          /* true: the game is in {data}/game */
     static const SDL_DialogFileFilter filters[] = { { "Prince of Persia (*.zip, PRINCE.EXE)", "zip;exe" } };
@@ -346,6 +347,7 @@ bool setup_ask(void) {                          /* true: the game is in {data}/g
         else SDL_ShowOpenFileDialog(chosen, NULL, NULL, filters, 1, NULL, false);
         while (!SDL_GetAtomicInt(&g_answer)) { SDL_Event e; SDL_WaitEventTimeout(&e, 50); }
         if (SDL_GetAtomicInt(&g_answer) == 2) continue;
+        if (SDL_GetAtomicInt(&g_answer) == 3) { message_box(SDL_MESSAGEBOX_ERROR, tr("setup_dialog")); return false; }
         if (read_copy(g_chosen) == OK && install() == OK) return true;
         message_box(SDL_MESSAGEBOX_ERROR, tr_fill(g_reason, g_detail, ""));
     }

@@ -146,3 +146,4 @@ setup_no_game = Prince of Persia non è stato trovato lì.||Il file zip o la car
 setup_version = Questa è un'altra versione del gioco.||PoP RE funziona con le versioni 1.0, 1.1, 1.3 e 1.4 per DOS.
 setup_files = Questa copia non è completa. File mancanti o danneggiati:|{1}
 setup_write = Impossibile copiare i file in questa cartella:|{1}
+setup_dialog = Impossibile aprire una finestra per scegliere i file.||Avvia il programma una volta da un terminale con la tua copia:|pop-re --prepare --game=<file zip o cartella>

@@ -213,8 +213,13 @@ bool window_open(void) {
     if (!SDL_InitSubSystem(SDL_INIT_VIDEO)) return false;
     g_win = SDL_CreateWindow(APP_TITLE, w, h, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN | SDL_WINDOW_HIGH_PIXEL_DENSITY);
     if (!g_win) return false;
-    const char *driver = SDL_getenv("POP_RENDERER");        /* SDL's own first choice is the young "gpu" driver */
-    if (!(g_ren = SDL_CreateRenderer(g_win, driver ? driver : "direct3d11")) && !(g_ren = SDL_CreateRenderer(g_win, NULL))) return false;
+#ifdef _WIN32
+    static const char *const best = "direct3d11";           /* SDL's own first choice is the young "gpu" driver */
+#else
+    static const char *const best = "opengl";
+#endif
+    const char *driver = SDL_getenv("POP_RENDERER");
+    if (!(g_ren = SDL_CreateRenderer(g_win, driver ? driver : best)) && !(g_ren = SDL_CreateRenderer(g_win, NULL))) return false;
     SDL_SetRenderVSync(g_ren, 0);
     SDL_SetWindowMinimumSize(g_win, 320, 240);
     g_thread = SDL_GetCurrentThreadID();

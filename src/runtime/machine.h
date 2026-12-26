@@ -69,6 +69,7 @@ void speaker_pit2(uint32_t reload, int mode);   /* channel 2 programmed */
 void host_init(void);
 void host_shutdown(void);
 void host_start(void);                          /* bind EV_HOST / EV_VBLANK / EV_SCRIPT */
+bool host_drivers_dir(char *path, size_t size); /* the folder SNDDRVRS of release 1.4 beside the game, whatever its case */
 const char *setting_get(const char *key, const char *def);      /* {data}/saves/settings.ini, env POP_SET_<key> wins */
 int  setting_int(const char *key, int def);
 void setting_set(const char *key, const char *value);
