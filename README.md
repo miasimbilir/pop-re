@@ -6,6 +6,8 @@ The game itself plays exactly as it did in 1990. All four DOS releases work: **1
 
 **No game data is included.** You need your own copy of the DOS version, whichever release it is. See [Your copy of the game](#your-copy-of-the-game).
 
+https://github.com/user-attachments/assets/f4eea71a-41f0-459c-bf2b-6abe408d5b80
+
 ## What it adds
 
 * **Native 64-bit program for Windows and Linux**: no DOSBox, no settings to look up.
