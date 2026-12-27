@@ -14,6 +14,9 @@ https://github.com/user-attachments/assets/f4eea71a-41f0-459c-bf2b-6abe408d5b80
 * **Full screen** with the right 4:3 shape, or a window (Alt+Enter), and three pictures: Sharp, Smooth and CRT.
 * **Torchlight** (off unless you turn it on): torches and potions light the rooms, walls and people cast shadows, and the dungeon has stone walls
   with a little water here and there. Only the picture changes, not the game.
+
+  <img width="640" alt="The same scene with the original picture, then with Torchlight" src="https://github.com/user-attachments/assets/954df1dd-3a97-49cd-9f0b-4239fddf1547" />
+
 * **A title menu and a pause menu** in the game's own font and style, for keyboard and gamepad.
 * **Four ways to play**, each one a step harder than the one before:
 
