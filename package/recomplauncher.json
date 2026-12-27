@@ -19,19 +19,43 @@
         {
           "type": "folder"
         }
+      ],
+      "dumps": [
+        {
+          "name": "PRINCE.EXE 1.0",
+          "size": 129504,
+          "crc32": "2ea59cc1"
+        },
+        {
+          "name": "PRINCE.EXE 1.1",
+          "size": 126304,
+          "crc32": "28f59196"
+        },
+        {
+          "name": "PRINCE.EXE 1.3",
+          "size": 129472,
+          "crc32": "8134704b"
+        },
+        {
+          "name": "PRINCE.EXE 1.4",
+          "size": 115008,
+          "crc32": "20e723e8"
+        }
       ]
     }
   ],
   "start": {
     "program": [
       "pop-re.exe",
-      "pop-re"
+      "pop-re",
+      "PoP RE.app"
     ]
   },
   "prepare": {
     "program": [
       "pop-re.exe",
-      "pop-re"
+      "pop-re",
+      "PoP RE.app"
     ],
     "args": [
       "--prepare",
@@ -46,6 +70,9 @@
   "system": {
     "windows": {
       "version": "10"
+    },
+    "macos": {
+      "version": "11"
     }
   },
   "saves": [
@@ -131,6 +158,29 @@
           "label": "CRT",
           "set": {
             "filter": "crt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "torchlight",
+      "label": "Torchlight",
+      "group": "Video",
+      "defaults": {
+        "torchlight": "0"
+      },
+      "help": "Torches light the rooms and cast shadows. Only the picture changes, not the game.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "torchlight": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "torchlight": "1"
           }
         }
       ]

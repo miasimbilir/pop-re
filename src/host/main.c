@@ -1,7 +1,8 @@
 /* Program start.
  *   pop-re [--game=<dir>] [--data=<dir>] [--version] [words for the DOS command line, e.g. megahit]
  *   pop-re --prepare|--identify --game=<zip, folder or PRINCE.EXE>     see setup.c
- * Data folder:  --data, POP_DATA, RECOMPLAUNCHER_DATA, runs/data in a source tree, else "recompdata" next to the program.
+ * Data folder:  --data, POP_DATA, RECOMPLAUNCHER_DATA, runs/data in a source tree, else "recompdata" next to the program;
+ *               for PoP RE.app ~/Library/Application Support/PoP RE (a file written into the app would break its signature).
  * Game folder:  --game, POP_GAME, {data}/game, original/v10/game.
  * POP_AUTO=1 (no window, sound or waiting), POP_ENGINE=interp, POP_ARGS=<DOS command line>, POP_EXE=<name>, POP_LOG=<file>;
  * POP_CLOCK=fixed (date and time as in automated runs); more variables for tests are in automation.c. */
@@ -53,8 +54,15 @@ static void find_data_dir(const char *arg) {
     SDL_snprintf(next_to_program, sizeof next_to_program, "%srecompdata", base ? base : "");
     const char *dir = arg ? arg : SDL_getenv("POP_DATA");
     if (!dir) dir = SDL_getenv("RECOMPLAUNCHER_DATA");
-    if (!dir) dir = exists(SOURCE_TREE_GAME, "PRINCE.EXE") ? "runs/data" : next_to_program;
-    set_dir(g_data_dir, dir);
+    if (!dir && exists(SOURCE_TREE_GAME, "PRINCE.EXE")) dir = "runs/data";
+#ifdef __APPLE__
+    char *support = !dir && base && strstr(base, ".app/Contents/") ? SDL_GetPrefPath(NULL, APP_TITLE) : NULL;
+    if (support) dir = support;
+#endif
+    set_dir(g_data_dir, dir ? dir : next_to_program);
+#ifdef __APPLE__
+    SDL_free(support);
+#endif
 }
 static bool find_game_dir(const char *arg, const char *exe) {
     char in_data[1100], path[1200];
@@ -178,6 +186,9 @@ int main(int argc, char **argv) {
     SDL_snprintf(path, sizeof path, "%s/pop-re-log.txt", g_data_dir);
     log_open((v = SDL_getenv("POP_LOG")) ? v : path);
     signal(SIGSEGV, on_crash); signal(SIGILL, on_crash); signal(SIGFPE, on_crash); signal(SIGABRT, on_crash);
+#ifdef SIGBUS
+    signal(SIGBUS, on_crash);                   /* most memory errors on macOS */
+#endif
     log_msg(APP_TITLE " " APP_VERSION ", data folder %s%s", g_data_dir, writable ? "" : " (NOT WRITABLE)");
     if (!writable) message_box(SDL_MESSAGEBOX_WARNING, tr_fill("box_read_only", g_data_dir, ""));
 

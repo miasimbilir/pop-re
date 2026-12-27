@@ -1,7 +1,7 @@
 /* Automated runs, controlled by environment variables (see also main.c):
  *   POP_INPUT=<file>          lines "<ms> down|up|press <keys>", keys as in input.c ("a", "ctrl+a"; press = 80 ms); "pad:<control>"
  *                             instead of keys drives a virtual gamepad ("down pad:attach" first); "down away" = the window loses the
- *                             focus, "up away" = it gets it back; "poke REM_MIN=0001" writes a variable of the game (ui/addresses.h; two digits
+ *                             focus, "up away" = it gets it back; "poke REM_MIN=0001" writes a variable of the game (ui/addresses.h, or @ and its offset; two digits
  *                             = byte); "type <text>" = text from the player's keyboard, for the name in the high score list; "#" starts a comment
  *   POP_CAPTURE=<dir>         PNG pictures frame_<ms>.png, at the times of POP_CAPTURE_AT=<ms,ms,...> or every POP_CAPTURE_EVERY=<ms>
  *   POP_CAPTURE_FINAL=<WxH>   also final_<ms>.png: the picture as a window of that size shows it (filter, aspect)
@@ -65,7 +65,7 @@ static void on_script(uint64_t when) {
         if (value) {
             char name[32];
             SDL_strlcpy(name, s->what, SDL_min(sizeof name, (size_t)(value - s->what) + 1));
-            uint16_t at = address_of(name), v = (uint16_t)strtoul(value + 1, NULL, 16);
+            uint16_t at = name[0] == '@' ? (uint16_t)strtoul(name + 1, NULL, 16) : address_of(name), v = (uint16_t)strtoul(value + 1, NULL, 16);
             if (at == 0xFFFF) { log_msg("automation: no address for '%s'", name); continue; }
             if (strlen(value + 1) > 2) G16_SET(at, v); else G8_SET(at, v);
             continue;

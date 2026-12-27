@@ -54,7 +54,10 @@ static void on_host(uint64_t when) {
 
 static bool draw_ui(VgaFrame *f) { return f->w == 320 && ui_compose(f); }       /* nothing to draw over in text mode */
 void host_picture(VgaFrame *f) {
+    bool redrawn;
     vga_render(f);
+    const uint32_t *lit = light_picture(true, &redrawn);
+    if (lit) memcpy(f->px, lit, 320 * 200 * 4);
     if (draw_ui(f)) g_dirty = true;             /* a change is reported only once, and the window has not seen it */
 }
 static void on_vblank(uint64_t when) {
@@ -63,9 +66,11 @@ static void on_vblank(uint64_t when) {
     event_at(EV_VBLANK, vga_next_vblank(when));
     hourglass_tick();
     if (g_automated) return;                    /* captures render the picture themselves */
-    if (vga_snapshot(&g_game)) g_dirty = true;
+    bool redrawn, changed = vga_snapshot(&g_game);
+    const uint32_t *lit = light_picture(changed, &redrawn);
+    if (changed || redrawn) g_dirty = true;
     g_shown.w = g_game.w; g_shown.h = g_game.h;
-    memcpy(g_shown.px, g_game.px, (size_t)g_game.w * g_game.h * 4);
+    memcpy(g_shown.px, lit ? lit : g_game.px, (size_t)g_game.w * g_game.h * 4);
     if (draw_ui(&g_shown)) g_dirty = true;
     const SidePicture *side = ui_side();
     if (had_side != (side != NULL) || (side && side->serial != side_serial)) g_dirty = true;
@@ -86,6 +91,7 @@ void host_init(void) {
     input_open();
     audio_out_open();
     audio_out_volume(setting_int("volume", 100));
+    light_settings();
 }
 
 void host_start(void) {
@@ -107,6 +113,7 @@ static void show_last_text(void) {
     for (int y = 0; y < 25 && vga_mode() <= 3; y++) if (vga_text_line(y, line, sizeof line)) { log_msg("screen: %s", line); any = true; }
     if (!any || g_window_closed || !window_visible()) return;
     vga_render(&g_game);
+    light_picture(true, &(bool){ false });
     window_present(&g_game, NULL);
     for (SDL_Event e; SDL_WaitEvent(&e);) {
         if (e.type == SDL_EVENT_QUIT || (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat) || e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) break;
@@ -119,6 +126,7 @@ void host_shutdown(void) {
     log_msg("host: %llu virtual ms in %.0f ms (%.2fx), %u pictures (average %.2f ms, longest %.2f ms), %u stalls", (unsigned long long)g_ms, wall,
             (double)g_ms / (wall > 0 ? wall : 1), g_presents, g_presents ? (double)g_present_ns / g_presents / NS_PER_MS : 0,
             (double)g_present_max / NS_PER_MS, g_stalls);
+    light_report();
     show_last_text();
     automation_close();
     audio_out_close();

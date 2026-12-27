@@ -219,6 +219,7 @@ static void glyph(uint8_t c, uint8_t out[GLYPH_H]) {
     }
 }
 
+const uint8_t *vga_pixels(void) { return g_mode == 0x13 && !display_start() ? GFX_MEM : NULL; }
 static uint32_t dac_argb(int i) {
     const uint8_t *c = g_dac.rgb + (i & g_dac.mask) * 3;
 #define WIDE(v) ((uint32_t)((v) << 2 | (v) >> 4))

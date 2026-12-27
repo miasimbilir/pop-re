@@ -58,7 +58,7 @@ def intro(s):
 
 def menus(s):
     s.press('any', ('main',), 'ok', ('modes',), 'down', 'down', 'ok', ('warning_hourglass',), 'back', 'down', ('modes_last',), 'ok', ('warning_onelife',), 'back', 'back')
-    s.press('down', 'ok', 'down', ('options_screen',), 'down', ('options_picture',), 'right', ('options_smooth',), 'right', ('options_crt',), 'right', 'down', ('options_volume',))
+    s.press('down', 'ok', 'down', ('options_screen',), 'down', ('options_picture',), 'right', ('options_smooth',), 'right', ('options_crt',), 'right', 'down', ('options_light',), 'down', ('options_volume',))
     s.press('down', ('options_sand',), 'right', 'right', ('options_sand_off',), 'right', 'down', ('options_rumble',), 'right', ('options_rumble_off',), 'right', 'down', ('options_controls',), 'ok', ('controls',), 'back')
     s.press('down', ('options_back',), 'ok', 'down', 'ok', ('scores',), 'back', 'down', 'down', ('main_link',), 'ok')
 
@@ -69,7 +69,7 @@ def scores_empty(s):
 
 def modern(s):              # with a saved game: every state of the pause menu
     s.press('any', ('main_saved',), 'up', ('main_saved_new',), 'ok', 'ok', 5000, 'menu', ('pause',), 'down', ('pause_too_early',), 'down', ('pause_restart',), 'down', 'ok', ('options_run',), 'up', 'up', 'ok', ('controls_run',), 'back', 'down', 'down', 'down')
-    s.press('down', 'down', 'down', ('options_run_sand',), 'back', 'down', 'ok', ('leave_saved',), 'back', 'down', 'ok', 'down', ('exit_saved',), 'back', 'back', 1000)
+    s.press('down', 'down', 'down', 'down', ('options_run_sand',), 'back', 'down', 'ok', ('leave_saved',), 'back', 'down', 'ok', 'down', ('exit_saved',), 'back', 'back', 1000)
     s.press('NEXT_LEVEL=0003', 6000, 'menu', 'down', ('pause_can_save',), 'ok', 1500, ('pause_saved',))
 
 

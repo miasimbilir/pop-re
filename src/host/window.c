@@ -147,7 +147,9 @@ static void side_draw(const SidePicture *s, const SDL_FRect *r, int k) {
 static void compose(const VgaFrame *f, const SidePicture *side, SDL_Texture *target, int w, int h) {
     SDL_FRect dst = fit(w, h), beside;
     int k = side ? side_place(&dst, w, side, &beside) : 0;
-    enlarge(&g_tex, &g_big, f->px, f->w, f->h, dst.w, dst.h, 1);
+    int fine = 1;
+    const uint32_t *lit = g_look == LOOK_SHARP && f->w == 320 ? light_detail(f->px, &fine) : NULL;
+    enlarge(&g_tex, &g_big, lit ? lit : f->px, f->w * fine, f->h * fine, dst.w, dst.h, 1);
     if (k) enlarge(&g_side_tex, &g_side_big, side->px, side->w, side->h, beside.w, beside.h, k);
     SDL_SetRenderTarget(g_ren, target);
     SDL_SetRenderDrawColor(g_ren, 0, 0, 0, 255);
@@ -186,6 +188,7 @@ static bool is_fullscreen(void) { return (SDL_GetWindowFlags(g_win) & SDL_WINDOW
 void present_apply_settings(void) {
     read_look();
     audio_out_volume(setting_int("volume", 100));
+    light_settings();
     if (!g_win) return;
     bool full = setting_int("fullscreen", 1) != 0;
     if (!g_hidden && full != is_fullscreen()) SDL_SetWindowFullscreen(g_win, full);
@@ -215,6 +218,8 @@ bool window_open(void) {
     if (!g_win) return false;
 #ifdef _WIN32
     static const char *const best = "direct3d11";           /* SDL's own first choice is the young "gpu" driver */
+#elif defined __APPLE__
+    static const char *const best = "metal";
 #else
     static const char *const best = "opengl";
 #endif

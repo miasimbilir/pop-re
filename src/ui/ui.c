@@ -192,6 +192,7 @@ int ui_event(HookEvent e) {
     bool again = g_same_hook || call_returned();
     g_same_hook = false;
     if (!again) stats_event(e);
+    if (e == HK_FRAME) light_frame_begins();
     if (!ui_on()) return HOOK_CONTINUE;
     switch (e) {
     case HK_START_GAME: return start_event();

@@ -10,8 +10,10 @@ https://github.com/user-attachments/assets/f4eea71a-41f0-459c-bf2b-6abe408d5b80
 
 ## What it adds
 
-* **Native 64-bit program for Windows and Linux**: no DOSBox, no settings to look up.
+* **Native 64-bit program for Windows, Linux and macOS**: no DOSBox, no settings to look up.
 * **Full screen** with the right 4:3 shape, or a window (Alt+Enter), and three pictures: Sharp, Smooth and CRT.
+* **Torchlight** (off unless you turn it on): torches and potions light the rooms, walls and people cast shadows, and the dungeon has stone walls
+  with a little water here and there. Only the picture changes, not the game.
 * **A title menu and a pause menu** in the game's own font and style, for keyboard and gamepad.
 * **Four ways to play**, each one a step harder than the one before:
 
@@ -36,8 +38,9 @@ What it does not add, on purpose: checkpoints, rewinding, extra time. Sixty minu
 
 ## Your copy of the game
 
-Start `pop-re.exe` (Linux: `./pop-re`). The first time it asks for your copy: its **zip file**, its **`PRINCE.EXE`** or its **folder**. The files are
-copied once to `recompdata/game` next to the program (or to `RECOMPLAUNCHER_DATA`); your copy stays as it is. On a Linux system without
+Start `pop-re.exe` (Linux: `./pop-re`, macOS: `PoP RE.app`). The first time it asks for your copy: its **zip file**, its **`PRINCE.EXE`** or its **folder**. The files are
+copied once to `recompdata/game` next to the program (or to `RECOMPLAUNCHER_DATA`); your copy stays as it is. On macOS, `PoP RE.app` keeps them
+and everything else in `~/Library/Application Support/PoP RE` instead of `recompdata`. On a Linux system without
 a window for choosing files, start it once with `./pop-re --prepare --game=<zip file or folder>`. To change to another
 release later, delete `recompdata/game` and start again: settings, saves and scores stay and work with every release.
 
@@ -129,6 +132,19 @@ python3 tools/package.py linux stage                        # -> package/output
 
 The release is built on Ubuntu 22.04, needs glibc 2.34 or later and carries its own `libSDL3.so.0`. It has not been tried on a
 Steam Deck yet. With the same input the Windows and the Linux program go through exactly the same states, pictures and sound.
+
+## Building (macOS)
+
+Requirements: Xcode command line tools, CMake, the SDL3 source code (3.4 or later), Python 3 with `capstone` and `Pillow`.
+
+```sh
+python3 tools/recompile.py <path to your PRINCE.EXE>        # as above
+python3 tools/make_icon.py <path to your TITLE.DAT> gen
+SDL3_SRC=<SDL3 source folder> ARCHS="arm64;x86_64" sh tools/build-macos.sh     # -> build-macos/pop-re, for macOS 11 and later
+bash tools/package_macos.sh                                 # -> PoP RE.app in package/output/PoP-RE-<version>-macos-universal.zip
+```
+
+The app carries its own SDL3 and is signed ad hoc, not notarized. If something is wrong on your Mac, please open an issue. Its data folder is `~/Library/Application Support/PoP RE`.
 
 RecompLauncher uses `pop-re --prepare --game=<copy>` and `pop-re --identify --game=<copy>`.
 

@@ -21,6 +21,8 @@
     X(PAUSE_LOOP,            0x14D7, 0x150A, 0x169A, 0x1591) \
     /* variables (offsets in DS), see analysis/GAME_MAP.md */ \
     X(LEVEL,                 0x0F9E, 0x0FB2, 0x10B0, 0x10AA)   /* being played; 0 demo, -1 before the first and after the hour */ \
+    X(LEVEL_DATA,            0x4F84, 0x50C2, 0x5174, 0x4F48)   /* 24 rooms of 30 tiles, as many modifiers; +7A0h: rooms left, right, above, below */ \
+    X(ROOM,                  0x409E, 0x40DE, 0x4298, 0x406A)   /* on the screen */ \
     X(NEXT_LEVEL,            0x3D18, 0x3D58, 0x3F12, 0x3CE4) \
     X(START_LEVEL,           0x42B8, 0x42F8, 0x44B2, 0x4284)   /* 0 = title */ \
     X(REM_MIN,               0x4F7E, 0x50BA, 0x516E, 0x4F40)   /* minutes left */ \

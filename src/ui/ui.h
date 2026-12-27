@@ -80,6 +80,7 @@ const RunStats *stats_current(void);
 int  stats_best_seconds(RunMode m);     /* 0 = none; {data}/saves/records.ini */
 
 /* ---- host layer, implemented in src/host --------------------------------------------------------------- */
+void light_frame_begins(void);          /* at HK_FRAME: the game's variables and the picture belong together */
 void input_rumble(float low, float high, int ms);   /* setting 'rumble' 0/1 */
 typedef enum { PAD_NONE, PAD_XBOX, PAD_PLAYSTATION, PAD_NINTENDO } PadStyle;            /* unknown makes count as Xbox */
 PadStyle input_pad(void);               /* the gamepad used last, else the first one connected */

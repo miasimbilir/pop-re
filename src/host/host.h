@@ -40,6 +40,12 @@ SDL_Surface *window_compose(const VgaFrame *f, const SidePicture *side, int w, i
 void open_link(const char *address);           /* in the player's browser, https; only logged when automated or hidden */
 void message_box(uint32_t flags, const char *text);             /* only logged when automated or hidden */
 
+/* light.c */
+void light_settings(void);                      /* reads the setting 'torchlight' */
+void light_report(void);                        /* to the log: how long it took */
+const uint32_t *light_picture(bool changed, bool *redrawn);     /* 320x200, the picture on the screen lit by its torches; NULL: as it is */
+const uint32_t *light_detail(const uint32_t *shown, int *scale);        /* the same with the user interface, scale x scale colours per game pixel */
+
 /* input.c: keys are set-1 make codes, KEY_EXT marks the E0 prefix */
 enum { KEY_EXT = 0x80, KEY_COUNT = 0x100, KEY_COMBO = 4 };
 enum { SRC_KEYBOARD = 1, SRC_PAD = 2, SRC_SCRIPT = 4, SRC_FOCUS = 8 };
