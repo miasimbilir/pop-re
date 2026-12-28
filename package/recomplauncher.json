@@ -167,9 +167,9 @@
       "label": "Torchlight",
       "group": "Video",
       "defaults": {
-        "torchlight": "0"
+        "torchlight": "1"
       },
-      "help": "Torches light the rooms and cast shadows. Only the picture changes, not the game.",
+      "help": "Torches light the rooms and cast shadows. Only the picture changes, not the game. Off: the original picture.",
       "choices": [
         {
           "label": "Off",

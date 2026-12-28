@@ -12,10 +12,11 @@ https://github.com/user-attachments/assets/f4eea71a-41f0-459c-bf2b-6abe408d5b80
 
 * **Native 64-bit program for Windows, Linux and macOS**: no DOSBox, no settings to look up.
 * **Full screen** with the right 4:3 shape, or a window (Alt+Enter), and three pictures: Sharp, Smooth and CRT.
-* **Torchlight** (off unless you turn it on): torches and potions light the rooms, walls and people cast shadows, and the dungeon has stone walls
-  with a little water here and there. Only the picture changes, not the game.
+* **Torchlight** (on at first; turn it off under Options for the original picture): torches and potions light the rooms, and walls and people cast shadows. The dungeon has
+  old, worn stone walls with a little water here and there; in the palace the moon shines through the windows onto a polished floor.
+  Only the picture changes, not the game.
 
-  <img width="640" alt="The same scene with the original picture, then with Torchlight" src="https://github.com/user-attachments/assets/954df1dd-3a97-49cd-9f0b-4239fddf1547" />
+  <img width="640" alt="The dungeon, the palace and the princess's room with the original picture, then with Torchlight" src="https://github.com/user-attachments/assets/84f90fb5-6caa-41ca-8c9e-71b41fc666a2" />
 
 * **A title menu and a pause menu** in the game's own font and style, for keyboard and gamepad.
 * **Four ways to play**, each one a step harder than the one before:
@@ -46,6 +47,8 @@ copied once to `recompdata/game` next to the program (or to `RECOMPLAUNCHER_DATA
 and everything else in `~/Library/Application Support/PoP RE` instead of `recompdata`. On a Linux system without
 a window for choosing files, start it once with `./pop-re --prepare --game=<zip file or folder>`. To change to another
 release later, delete `recompdata/game` and start again: settings, saves and scores stay and work with every release.
+
+If macOS does not let the app start the first time, go to **System Settings, Privacy & Security, Open Anyway**; the app is not notarized.
 
 The translated code belongs to exact files, so these four `PRINCE.EXE` are accepted:
 

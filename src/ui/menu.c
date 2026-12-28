@@ -77,7 +77,7 @@ static const char *value_text(Command c) {
     case SET_LANGUAGE: return lang_choice_name(lang_choice());
     case SET_FULLSCREEN: return tr(setting_int("fullscreen", 1) ? "on" : "off");
     case SET_FILTER: return tr(names[choice("filter", FILTERS, "sharp")]);
-    case SET_LIGHT: return tr(setting_int("torchlight", 0) ? "on" : "off");
+    case SET_LIGHT: return tr(setting_int("torchlight", 1) ? "on" : "off");
     case SET_HOURGLASS: i = choice("hourglass", AUTO_ON_OFF, "auto"); return tr(i == 0 ? "sand_auto" : i == 1 ? "on" : "off");
     case SET_RUMBLE: return tr(setting_int("rumble", 1) ? "on" : "off");
     default: return "";
@@ -89,7 +89,7 @@ static void change(Command c, int step) {
     case SET_LANGUAGE: lang_choose((lang_choice() + step + lang_choices()) % lang_choices()); break;
     case SET_FULLSCREEN: setting_set("fullscreen", setting_int("fullscreen", 1) ? "0" : "1"); present_apply_settings(); break;
     case SET_FILTER: next_choice("filter", FILTERS, "sharp", step); present_apply_settings(); break;
-    case SET_LIGHT: setting_set("torchlight", setting_int("torchlight", 0) ? "0" : "1"); present_apply_settings(); break;
+    case SET_LIGHT: setting_set("torchlight", setting_int("torchlight", 1) ? "0" : "1"); present_apply_settings(); break;
     case SET_HOURGLASS: next_choice("hourglass", AUTO_ON_OFF, "auto", step); break;
     case SET_VOLUME:
         SDL_snprintf(text, sizeof text, "%d", SDL_clamp((setting_int("volume", 100) + VOLUME_STEP / 2) / VOLUME_STEP + step, 0, 100 / VOLUME_STEP) * VOLUME_STEP);

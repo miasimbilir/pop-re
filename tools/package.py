@@ -22,7 +22,7 @@ version = re.search(r'#define APP_VERSION\s+"([^"]+)"', open('src/host/version.h
 
 README = f"""PoP RE {version}
 Prince of Persia (DOS, 1990) recompiled for today's PCs: native 64-bit, full screen, menus, gamepads, four ways to play,
-torchlight if you like (Options), an hourglass for your hour, and the game in English, Turkish, Spanish, French, Italian,
+torchlight (Options turns it off), an hourglass for your hour, and the game in English, Turkish, Spanish, French, Italian,
 German or Brazilian Portuguese.
 
 You need your own copy of Prince of Persia for DOS, release 1.0, 1.1, 1.3 or 1.4. No game files are included.
