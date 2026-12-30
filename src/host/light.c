@@ -17,7 +17,7 @@ enum { W = 320, H = 200, ROOM_H = 192, N = W * ROOM_H, TILE_W = 32, TILE_H = 63,
        TICK_MS = 50, DRY = 60 };                /* no water closer than this beside a torch */
 enum { T_EMPTY = 0, T_POTION = 10, T_DOOR_LEFT = 16, T_DOOR_RIGHT = 17, T_TORCH = 19, T_WALL = 20, T_ARCH = 23, T_ARCH_END = 26, T_TORCH_RUBBLE = 30 };
 enum { ROW_SWORD = 2, ROW_FLAME = 3, ROW_ROOM = 5, ROW_WALL = 6, ROW_PRINCE = 7, ROW_GUARD = 8, ROW_TITLE_1 = 0xB, ROW_TITLE_2 = 0xC, ROW_SCENE_1 = 0xD, ROW_SCENE_2 = 0xE,
-       FLAME_1 = 0x31, FLAME_2 = 0x32, WALL_MARK = 0x53, STONE = 0x65 };
+       FLAME_1 = 0x31, FLAME_2 = 0x32, WALL_MARK = 0x53, STONE = 0x65, PALACE_FLOOR_1 = 0x5B, PALACE_FLOOR_2 = 0x5C, COLUMN_FIRST = 0x51, COLUMN_LAST = 0x57 };
 typedef enum { NO_LIGHT, IN_ROOM, IN_SCENE } Place;
 
 typedef struct { float x, y, strength, rgb[3]; bool torch; } Light;
@@ -36,6 +36,7 @@ static uint32_t g_fine[W * DETAIL * H * DETAIL];
 static uint8_t g_black[N], g_wall[N], g_sky[N], g_floor[N];     /* g_black: 1 empty, 2 a black dot in a drawing; g_wall: 1 our stone, 2 water on it */
 static float g_stone[3][N], g_stone_bright = 1; /* colour of the stone wall of this room, brightness of the stone that the level uses */
 static bool g_joint[N];
+static uint8_t g_ledge[N];                      /* where the tiles have a floor, also behind columns and in the void beside its edge */
 static uint8_t g_front[N];                      /* the blocks in front, their colour numbers as last seen */
 static int8_t g_shift_x[N], g_shift_y[N];       /* where a worn block takes its colour from */
 static float g_wear[3][N], g_eaten[N];
@@ -141,7 +142,7 @@ static void find_sky(void) {                    /* the balcony: what is behind t
     }
 }
 static void find_solid(void) {                  /* where light gets stuck, and where the floor is */
-    SDL_zeroa(g_floor);
+    SDL_zeroa(g_floor); SDL_zeroa(g_ledge);
     if (g_place != IN_ROOM) { SDL_zeroa(g_stop); return; }
     for (int i = 0; i < N; i++)                 /* somebody or a flame in front of it: as it was */
         if (row(i) == ROW_WALL) g_walls[i] = 0.036f; else if (row(i) == ROW_ROOM || !g_idx[i]) g_walls[i] = 0;
@@ -152,7 +153,12 @@ static void find_solid(void) {                  /* where light gets stuck, and w
             for (int y = bottom - TILE_H + 3; y < bottom && y < ROOM_H; y++) for (int x = left; x < left + TILE_W; x++) g_stop[y * W + x] = 0.036f;
         if (!has_floor(g_room.tile[t])) continue;
         for (int y = bottom - 13; y < bottom; y++)
-            for (int x = left; x < left + TILE_W; x++) if (row(y * W + x) == ROW_ROOM || !g_idx[y * W + x]) g_floor[y * W + x] = 1;
+            for (int x = left; x < left + TILE_W; x++) {
+                int i = y * W + x;
+                if (row(i) != ROW_ROOM && g_idx[i]) continue;
+                g_ledge[i] = 1;                 /* the polished floor of the palace is only what is drawn as floor */
+                g_floor[i] = !g_room.palace || g_idx[i] == PALACE_FLOOR_1 || g_idx[i] == PALACE_FLOOR_2;
+            }
         for (int y = bottom - 3; y < bottom + 3 && y < ROOM_H; y++) for (int x = left; x < left + TILE_W; x++) g_stop[y * W + x] = 0.2f;
     }
     for (int i = 0; i < 3 * W; i++) if (row(i) == ROW_ROOM && !g_stop[i]) g_stop[i] = 0.2f;        /* the floor of the room above */
@@ -302,6 +308,12 @@ static void lay_stone(void) {                   /* only the dungeon: stones wher
     SDL_zeroa(g_wall);
     if (g_place != IN_ROOM || g_room.palace) return;
     if (g_room.fresh) build_wall();
+    for (int t = 0; t < 30; t++) {              /* the passage behind an open door stays dark */
+        if (g_room.tile[t] != T_DOOR_LEFT) continue;
+        int left = t % 10 * TILE_W + 42, top = t / 10 * TILE_H;
+        for (int y = SDL_max(top - 1, 0); y < top + 52 && y < ROOM_H; y++)
+            for (int x = left; x < left + 40 && x < W; x++) { int i = y * W + x; if (g_black[i]) { g_black[i] = 2; g_haze[i] *= 0.25f; } }
+    }
     /* The black dots of dithered stone are no gaps: a gap has room for 3 x 3 pixels. */
     SDL_zeroa(gap); SDL_zeroa(mark);
     for (int y = 1; y < ROOM_H - 1; y++)
@@ -384,6 +396,7 @@ static void let_water_out(float t) {            /* a thin thread with drops runn
         }
     }
 }
+static bool is_column(int i) { return g_idx[i] >= COLUMN_FIRST && g_idx[i] <= COLUMN_LAST && !g_floor[i]; }        /* columns and gate posts stand in front of a moonbeam */
 static bool is_bubble(int i) {                  /* over a potion; other things have these colours, too, such as the shadow of the prince */
     int t = i / W / TILE_H * 10 + SDL_max(i % W - 8, 0) / TILE_W;
     return g_place == IN_ROOM && t < 30 && g_room.tile[t] == T_POTION;
@@ -610,7 +623,7 @@ static void shine(float t) {
             for (; y0 + 16 + d < ROOM_H; d++) {
                 int px = (int)((float)x0 + (float)u / 2 + (float)d * 0.62f), i = (y0 + 16 + d) * W + px;
                 if (px >= W || row(i) == ROW_WALL) break;
-                if (g_floor[i]) { if (++surface > BACK - FRONT) break; } else if (surface) break;
+                if (g_ledge[i]) { if (++surface > BACK - FRONT) break; } else if (surface) break;
             }
             end[u] = d;
         }
@@ -626,7 +639,7 @@ static void shine(float t) {
             }
         }
     }
-    for (int i = 0; i < N; i++) if (beam[i] > 0 && !is_flame(i)) for (int k = 0; k < 3; k++) add[k][i] += beam[i] * moon[k] * (0.17f + (pane[i] ? 0 : g_floor[i] ? 5 : 1.6f) * g_albedo[k][i]);
+    for (int i = 0; i < N; i++) if (beam[i] > 0 && !is_flame(i)) for (int k = 0; k < 3; k++) add[k][i] += beam[i] * moon[k] * (is_column(i) ? 0.55f * g_albedo[k][i] : 0.17f + (pane[i] ? 0 : g_floor[i] ? 5 : 1.6f) * g_albedo[k][i]);
     const float *c = g_linear[GLAZE];
     float most = SDL_max(SDL_max(c[0], c[1]), SDL_max(c[2], 0.001f));
     for (int i = 0; i < N; i++) {               /* glazed tiles: a glint that wanders with the flames */
