@@ -15,9 +15,9 @@
 enum { W = 320, H = 200, ROOM_H = 192, N = W * ROOM_H, TILE_W = 32, TILE_H = 63, MAX_LIGHTS = 10,
        DETAIL = 3,                              /* the sharp look gets this many light values per game pixel, each way */
        TICK_MS = 50, DRY = 60 };                /* no water closer than this beside a torch */
-enum { T_EMPTY = 0, T_POTION = 10, T_DOOR_LEFT = 16, T_DOOR_RIGHT = 17, T_TORCH = 19, T_WALL = 20, T_ARCH = 23, T_ARCH_END = 26, T_TORCH_RUBBLE = 30 };
+enum { T_EMPTY = 0, T_PILLAR = 3, T_POTION = 10, T_DOOR_LEFT = 16, T_DOOR_RIGHT = 17, T_TORCH = 19, T_WALL = 20, T_ARCH = 23, T_ARCH_END = 26, T_TORCH_RUBBLE = 30 };
 enum { ROW_SWORD = 2, ROW_FLAME = 3, ROW_ROOM = 5, ROW_WALL = 6, ROW_PRINCE = 7, ROW_GUARD = 8, ROW_TITLE_1 = 0xB, ROW_TITLE_2 = 0xC, ROW_SCENE_1 = 0xD, ROW_SCENE_2 = 0xE,
-       FLAME_1 = 0x31, FLAME_2 = 0x32, WALL_MARK = 0x53, STONE = 0x65, PALACE_FLOOR_1 = 0x5B, PALACE_FLOOR_2 = 0x5C, COLUMN_FIRST = 0x51, COLUMN_LAST = 0x57 };
+       FLAME_1 = 0x31, FLAME_2 = 0x32, WALL_MARK = 0x53, SHADE = 0x51, STONE = 0x65, PALACE_FLOOR_1 = 0x5B, PALACE_FLOOR_2 = 0x5C, COLUMN_FIRST = 0x51, COLUMN_LAST = 0x57 };
 typedef enum { NO_LIGHT, IN_ROOM, IN_SCENE } Place;
 
 typedef struct { float x, y, strength, rgb[3]; bool torch; } Light;
@@ -353,6 +353,38 @@ static void lay_stone(void) {                   /* only the dungeon: stones wher
         for (int k = 0; k < 3; k++) g_albedo[k][i] = 0.031f * c[k] / g_stone_bright * g_stone[k][i];
     }
 }
+/* The far side of a pillar is dithered: every other pixel is black. In this light it becomes a plain face of old stone in the same shade, three
+ * blocks high, behind a dark gap. Releases 1.3 and 1.4 have two levels where that shade is black as well. */
+static void smooth_pillars(void) {
+    enum { FACE = 29, WIDE = 11, GAP = 2, FIRST = 3, JOINT_1 = 13, JOINT_2 = 33, FOOT = 52, ABOVE = -13 };      /* pixels from the corner of the tile */
+    int seed = g_room.level * 24 + g_room.number;
+    const float *c = g_linear[g_dark[SHADE] ? SHADE + 1 : SHADE];
+    float shade = g_dark[SHADE] ? 0.36f : 0.74f;
+    for (int t = 0; t < 33; t++) {              /* the last three: pillars at the edge of the room on the left */
+        if ((t < 30 ? g_room.tile[t] : g_room.left[(t - 30) * 10 + 9]) != T_PILLAR) continue;
+        int left = t < 30 ? t % 10 * TILE_W + FACE : FACE - TILE_W, top = (t < 30 ? t / 10 : t - 30) * TILE_H;
+        for (int q = ABOVE; q < FOOT; q++) {
+            int y = top + q, dots = 0, drawn = 0;
+            if (y < 0 || y >= ROOM_H) continue;
+            bool joint = q == JOINT_1 || q == JOINT_2;
+            for (int x = SDL_max(left, 0); x < left + WIDE && x < W; x++) { dots += g_idx[y * W + x] == SHADE; drawn += g_idx[(y - joint) * W + x] != 0; }
+            if (q < FIRST && !dots) continue;   /* there it goes on only under the edge of a floor */
+            if (!drawn) continue;               /* the game copies a new room to the screen from the top down and is not here yet */
+            bool below_joint = q == JOINT_1 + 1 || q == JOINT_2 + 1;
+            float edge = q == FIRST || below_joint ? 1.4f : q == JOINT_1 - 1 || q == JOINT_2 - 1 || q == FOOT - 1 ? 0.62f : 1;
+            for (int x = SDL_max(left - GAP, 0); x <= left + WIDE && x < W; x++) {
+                int i = y * W + x;
+                if (g_idx[i] && (g_idx[i] != SHADE || joint)) continue;
+                if (x == left + WIDE && (!below_joint || !g_idx[i])) continue;          /* one dot is left over under each joint */
+                float v = shade * edge * (0.62f + 0.04f * (float)(x - left)) * (0.70f + 0.60f * cloud((float)x / 7, (float)y / 5, seed + 21)) * (0.90f + 0.20f * noise(x, y + seed));
+                if (noise(x * 3 + 2, y + seed) > 0.965f) v *= 0.6f;     /* pits */
+                if (joint || x < left) v = 0;
+                g_black[i] = 2; g_wall[i] = 0;
+                for (int k = 0; k < 3; k++) g_albedo[k][i] = c[k] * v;
+            }
+        }
+    }
+}
 /* At most two in a room, in some none, well apart and always in the same places; the fire keeps the stone dry around and above it. */
 static void choose_leaks(void) {
     int seed = g_room.level * 24 + g_room.number, wanted = (int)(noise(seed, 77) * 2.7f);
@@ -405,7 +437,7 @@ static void read_picture(float t) {
     for (int i = 0; i < N; i++) {
         const float *c = g_linear[g_idx[i]];
         bool own = is_flame(i) || (g_idx[i] > 8 && g_idx[i] < 16 && is_bubble(i));
-        g_black[i] = g_dark[g_idx[i]];
+        g_black[i] = g_dark[g_idx[i]] && row(i) != ROW_ROOM && row(i) != ROW_WALL;       /* black paint is no gap */
         for (int k = 0; k < 3; k++) {
             g_albedo[k][i] = own || !g_idx[i] ? 0 : c[k];
             g_own[k][i] = own ? c[k] * 1.6f : !g_idx[i] ? c[k] : 0;             /* colour 0: the flash when somebody is hit */
@@ -415,6 +447,7 @@ static void read_picture(float t) {
     find_sky();
     find_solid();
     lay_stone();
+    if (g_place == IN_ROOM && !g_room.palace) smooth_pillars();
     wear_blocks();
     if (g_place == IN_ROOM && !g_room.palace) {
         if (g_room.fresh) choose_leaks();
