@@ -15,7 +15,7 @@
 enum { W = 320, H = 200, ROOM_H = 192, N = W * ROOM_H, TILE_W = 32, TILE_H = 63, MAX_LIGHTS = 10,
        DETAIL = 3,                              /* the sharp look gets this many light values per game pixel, each way */
        TICK_MS = 50, DRY = 60 };                /* no water closer than this beside a torch */
-enum { T_EMPTY = 0, T_PILLAR = 3, T_POTION = 10, T_DOOR_LEFT = 16, T_DOOR_RIGHT = 17, T_TORCH = 19, T_WALL = 20, T_ARCH = 23, T_ARCH_END = 26, T_TORCH_RUBBLE = 30 };
+enum { T_EMPTY = 0, T_PILLAR = 3, T_GATE = 4, T_CURTAIN = 7, T_COLUMN_FOOT = 8, T_COLUMN_HEAD = 9, T_POTION = 10, T_CURTAIN_TOP = 12, T_DOOR_LEFT = 16, T_DOOR_RIGHT = 17, T_TORCH = 19, T_WALL = 20, T_ARCH = 23, T_LATTICE_PILLAR = 25, T_ARCH_END = 26, T_LATTICE_LAST = 29, T_TORCH_RUBBLE = 30 };
 enum { ROW_SWORD = 2, ROW_FLAME = 3, ROW_ROOM = 5, ROW_WALL = 6, ROW_PRINCE = 7, ROW_GUARD = 8, ROW_TITLE_1 = 0xB, ROW_TITLE_2 = 0xC, ROW_SCENE_1 = 0xD, ROW_SCENE_2 = 0xE,
        FLAME_1 = 0x31, FLAME_2 = 0x32, WALL_MARK = 0x53, SHADE = 0x51, STONE = 0x65, PALACE_FLOOR_1 = 0x5B, PALACE_FLOOR_2 = 0x5C, COLUMN_FIRST = 0x51, COLUMN_LAST = 0x57 };
 typedef enum { NO_LIGHT, IN_ROOM, IN_SCENE } Place;
@@ -37,6 +37,7 @@ static uint8_t g_black[N], g_wall[N], g_sky[N], g_floor[N];     /* g_black: 1 em
 static float g_stone[3][N], g_stone_bright = 1; /* colour of the stone wall of this room, brightness of the stone that the level uses */
 static bool g_joint[N];
 static uint8_t g_ledge[N];                      /* where the tiles have a floor, also behind columns and in the void beside its edge */
+static uint8_t g_near[N];                       /* stands in front of the prince: no shadow of him falls on it */
 static uint8_t g_front[N];                      /* the blocks in front, their colour numbers as last seen */
 static int8_t g_shift_x[N], g_shift_y[N];       /* where a worn block takes its colour from */
 static float g_wear[3][N], g_eaten[N];
@@ -514,6 +515,29 @@ static void follow_rays(int k) {
 }
 
 /* ---- shadows of the prince and the guard ---- */
+static void find_near(void) {                   /* the near pillars, columns, door posts and the blocks: they have their places in the tiles */
+    SDL_zeroa(g_near);
+    if (g_place != IN_ROOM) return;
+    for (int t = 0; t < 30; t++) {
+        int tile = g_room.tile[t], left = 0, right = 31, first = 3, last = TILE_H - 1;
+        switch (tile) {
+            case T_WALL: break;
+            case T_PILLAR: if (g_room.palace) { left = 11; right = 24; } else { left = 8; right = 26; last = 53; } break;
+            case T_COLUMN_FOOT: left = 12; right = 26; first = 0; break;
+            case T_COLUMN_HEAD: left = 9; right = 29; break;
+            case T_LATTICE_PILLAR: left = 8; right = 27; first = 0; break;
+            case T_GATE: case T_CURTAIN: case T_CURTAIN_TOP: left = 25; break;
+            default: if (tile < T_ARCH_END || tile > T_LATTICE_LAST) continue;
+        }
+        for (int q = first; q <= last && t / 10 * TILE_H + q < ROOM_H; q++) {
+            int foot = tile == T_COLUMN_FOOT && q > 47 ? (q - 45) / 3 : 0;      /* it gets wider */
+            for (int x = left - foot; x <= right + foot; x++) {
+                int i = (t / 10 * TILE_H + q) * W + t % 10 * TILE_W + x;
+                g_near[i] = tile == T_WALL || (g_room.palace ? is_column(i) : g_idx[i] != 0);
+            }
+        }
+    }
+}
 static struct { bool on; int row, low, x0, x1, floor_y; float feet, half, near_floor; } g_figure[2];
 static void find_figures(void) {
     for (int i = 0; i < N; i++) g_contact[i] = 1;
@@ -537,7 +561,7 @@ static void find_figures(void) {
         for (int y = floor_y - 4; y <= floor_y + 4 && y < ROOM_H; y++)
             for (int x = SDL_max((int)(g_figure[c].feet - reach) - 2, 0); x < W && (float)x <= g_figure[c].feet + reach + 2; x++) {
                 float u = ((float)x - g_figure[c].feet) / reach, v = (float)(y - floor_y) / 3.2f, d = u * u + v * v;
-                if (y >= 0 && g_floor[y * W + x] && d < 1) g_contact[y * W + x] = SDL_min(g_contact[y * W + x], 1 - 0.62f * k * (1 - d));
+                if (y >= 0 && g_floor[y * W + x] && !g_near[y * W + x] && d < 1) g_contact[y * W + x] = SDL_min(g_contact[y * W + x], 1 - 0.62f * k * (1 - d));
             }
     }
 }
@@ -553,7 +577,7 @@ static void cast_shadows(const Light *l) {      /* what they take away from this
             for (int y = SDL_max(floor_y - 5, 0); y <= floor_y + 9 && y < ROOM_H; y++)
                 for (int x = 0; x < W; x++) {
                     float u = ((float)x - feet) * side;
-                    if (!g_floor[y * W + x] || u < 0 || u > length) continue;
+                    if (!g_floor[y * W + x] || g_near[y * W + x] || u < 0 || u > length) continue;
                     float v = ((float)(y - floor_y) - u * 0.09f) / (2.3f + u * 0.045f);
                     if (v * v < 1) g_cast[y * W + x] *= 1 - 0.92f * k * (1 - v * v) * (1 - u / length * 0.8f);
                 }
@@ -562,7 +586,7 @@ static void cast_shadows(const Light *l) {      /* what they take away from this
         for (int y = SDL_max(g_figure[c].low - 52, 0); y <= g_figure[c].low; y++)
             for (int x = x0; x <= x1; x++) {
                 int i = y * W + x, r = row(i), hidden = 0;
-                if (g_floor[i] || r == ROW_PRINCE || r == ROW_GUARD || r == ROW_WALL) continue;
+                if (g_floor[i] || g_near[i] || r == ROW_PRINCE || r == ROW_GUARD || r == ROW_WALL) continue;
                 for (int q = -1; q <= 1; q++) for (int e = -1; e <= 1; e++) {
                     int px = (int)(feet + ((float)x + (float)e * 1.5f - shift - feet) / size + 0.5f), py = (int)(low + ((float)y + (float)q * 1.5f - low) / size + 0.5f);
                     if (px >= 0 && px < W && py >= 0 && py < ROOM_H) hidden += row(py * W + px) == g_figure[c].row;
@@ -637,7 +661,7 @@ static void shine_scene(float t) {
 /* The palace is no ruin: the floor is polished and mirrors flames, columns and people, the blue tiles have a glaze, and the moon looks in
  * through the windows. */
 static void shine(float t) {
-    enum { BACK = 13, FRONT = 3, GLAZE = 0x5E };
+    enum { DEEP = 13, GLAZE = 0x5E };            /* rows of a floor, from the back wall to its front edge */
     static float add[3][N], beam[N];
     static bool pane[N];
     static const float moon[3] = { 0.42f, 0.62f, 1.10f }, glaze[3] = { 0.10f, 0.42f, 0.62f };
@@ -656,7 +680,7 @@ static void shine(float t) {
             for (; y0 + 16 + d < ROOM_H; d++) {
                 int px = (int)((float)x0 + (float)u / 2 + (float)d * 0.62f), i = (y0 + 16 + d) * W + px;
                 if (px >= W || row(i) == ROW_WALL) break;
-                if (g_ledge[i]) { if (++surface > BACK - FRONT) break; } else if (surface) break;
+                if (g_ledge[i]) { if (++surface > DEEP) break; } else if (surface) break;
             }
             end[u] = d;
         }
@@ -683,10 +707,10 @@ static void shine(float t) {
 #define LIT(k, i) (g_own[k][i] + g_albedo[k][i] * (g_sum[k][i] + 0.25f) + add[k][i])
     for (int n = 0; n < 30; n++) {
         if (!has_floor(g_room.tile[n]) && !(n % 10 && has_floor(g_room.tile[n - 1]))) continue;
-        int bottom = TILE_H * (n / 10 + 1), line = bottom - BACK;
-        for (int y = line; y < bottom - FRONT && y < ROOM_H; y++)
+        int bottom = TILE_H * (n / 10 + 1), line = bottom - DEEP;
+        for (int y = line; y < bottom && y < ROOM_H; y++)
             for (int x = n % 10 * TILE_W; x < n % 10 * TILE_W + TILE_W; x++) {
-                int i = y * W + x, from = line - 1 - (int)((float)(y - line) * 4.6f), man = -1;
+                int i = y * W + x, from = line - 1 - (int)((float)(y - line) * 4.0f), man = -1;
                 if (!g_floor[i] || row(i) != ROW_ROOM) continue;
                 float near = 1 - 0.06f * (float)(y - line);
                 for (int c = 0; c < 2; c++) {   /* somebody stands on it: upside down from his feet */
@@ -817,6 +841,7 @@ static const uint32_t *lit_picture(bool changed, bool *redrawn) {
         used.place = g_place; used.lights = g_lights;
         memcpy(used.light, g_light, sizeof g_light); memcpy(g_stop_used, g_stop, sizeof g_stop);
     }
+    find_near();
     find_figures();
     add_lights(t);
     SDL_zeroa(g_bounce);
